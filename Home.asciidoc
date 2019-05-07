@@ -1,22 +1,7 @@
 --
 class DigolePrimitive:
 --
-*metods:*
-----
-_write(self, v)
-----
-
-
-
-
-
-----
-_readInt(self, n)
-----
-
-
-
-
+*methods:*
 
 ----
 _sendCommand(self, command, *args)
@@ -46,15 +31,8 @@ send conent of file on disk as raw data: +
 _sendLargeFileSlowly(self, fileName)
 ----
 
-
-
-
-
-----
-_checkInt(self, var, varName, hiLimit=255, loLimit=0, rangeCheck=True)
-----
-
-
+Slowly send data for those commands that are sensitive +
+to transmission pace. +
 
 
 
@@ -833,6 +811,76 @@ sendDataToScreen(self, b)
 
 send data to screen (MDT) (esc = 34) +
 (undocumented, "manualData" in arduino-lib) +
+
+-- 
+class DigoleDisplay:
+--
+
+*methods:*
+
+----
+_print(self, *args, end='\r\n')
+----
+
+print to display; syntax like python's print(): +
+
+
+
+----
+checkTouchScreen(self)
+----
+
+
+
+
+
+----
+readAnalog(self)
+----
+
+
+
+
+
+----
+readClick(self)
+----
+
+
+
+
+
+----
+readTemperature(self)
+----
+
+
+
+
+
+----
+readTouchScreen(self)
+----
+
+
+
+
+
+----
+readVoltage(self)
+----
+
+
+
+
+
+----
+doCheck(self)
+----
+
+
+
+
 
 
 
