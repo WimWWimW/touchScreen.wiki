@@ -1,5 +1,4 @@
 Welcome to the touchScreen wiki!
-{| class="wikitable" style="color:green; background-color:#ffffcc;" cellpadding="10"
-|-
+----
 aaaaa
-|}
+----
