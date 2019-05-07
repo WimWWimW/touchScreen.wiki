@@ -1,11 +1,12 @@
 = class DigoleBasic: =
 *methods:*
-**************************
+----
 _sendCommand(command, args):
-**************************
+----
+[indent=5]
     command: ...
     args: ...
-
+[/indent]
 
 
 ----
