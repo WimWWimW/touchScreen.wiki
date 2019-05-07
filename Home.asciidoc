@@ -36,6 +36,9 @@ to transmission pace. +
 
 
 
+---
+  Text functions
+---
 ----
 displayAsString(self, v)
 ----
@@ -131,6 +134,9 @@ tested: no effect seen +
 
 
 
+---
+  Graphics
+---
 ----
 setCurrentGraphicPosition(self, x, y)
 ----
@@ -271,6 +277,9 @@ tested: OK +
 
 
 
+---
+  Graphic Settings
+---
 ----
 clearScreen(self)
 ----
@@ -426,6 +435,9 @@ command, here is our logo shows on a blue background when TRANS=0 and TRANS=1: +
 
 
 
+---
+  Monochrome
+---
 ----
 refreshScreenInstantly(self, f)
 ----
@@ -456,6 +468,9 @@ tested: no effect on colour screen, should work on BW display only +
 
 
 
+---
+  Font management
+---
 ----
 changeCurrentFont(self, b)
 ----
@@ -494,6 +509,9 @@ Command: SFF, follow by 3 bytes of address which the font data in flash chip sta
 
 
 
+---
+  Command sets
+---
 ----
 runCommandSet(self, a)
 ----
@@ -505,6 +523,9 @@ flash chip. +
 
 
 
+---
+  EEPROM utilities
+---
 ----
 writeDataToEeprom(self, a, l, data)
 ----
@@ -527,6 +548,24 @@ all desired data from the port. +
 
 
 
+---
+  FLASH utilities
+---
+---
+If the flash chip installed onboard, you can use the full 2MB~16MB flash chip to
+---
+---
+store welcome screen, user font, command set and user data, all data in flash chip
+---
+---
+can be read out. The flash in MCU becomes unusable.
+---
+---
+If there is no flash chip installed onboard, you can use the 16KB flash, user cant
+---
+---
+read out the data saved in the internal flash memory.
+---
 ----
 writeDataToFlash(self, a, l, data)
 ----
@@ -567,6 +606,9 @@ that is the data from the erased block +
 
 
 
+---
+  Touch panel
+---
 ----
 calibrateTouchScreen(self)
 ----
@@ -647,6 +689,9 @@ the temperature on the chip may be affected by the backlight heat of LCD screen.
 
 
 
+---
+  Power management
+---
 ----
 backlightBrightness(self, percentage)
 ----
@@ -708,6 +753,9 @@ turnBackOn(self)
 
 
 
+---
+  Configuration
+---
 ----
 downloadStartScreenToModule(self, fileName)
 ----
@@ -794,6 +842,9 @@ see manual +
 
 
 
+---
+  other functions
+---
 ----
 delayAPeriod(self, b)
 ----
@@ -811,6 +862,9 @@ sendDataToScreen(self, b)
 
 send data to screen (MDT) (esc = 34) +
 (undocumented, "manualData" in arduino-lib) +
+
+
+
 
 -- 
 class DigoleDisplay:
