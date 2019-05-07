@@ -1,8 +1,8 @@
 Welcome to the touchScreen wiki!
 
-=== f1
+=== f1 ===
 
-f1(self, a, b, c)
+  f1(self, a, b, c)
 
 === f2
 
