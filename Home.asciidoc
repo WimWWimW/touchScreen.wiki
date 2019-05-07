@@ -30,13 +30,11 @@ _sendLargeFileSlowly(fileName):
 Slowly send data for those commands that are sensitive +
 to transmission pace. +
 
----
-  Text functions
----
-----
-displayAsString(v):
-----
-    v: ...
+=== Text functions
+
+==== displayAsString(v):
+
+* v: ...
 
 Display a string (TTv) (esc = 1) +
 Command: TT. following with characters until value 0 received, the value 0 also
