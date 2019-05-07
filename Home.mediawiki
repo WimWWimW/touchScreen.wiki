@@ -1,9 +1,5 @@
 Welcome to the touchScreen wiki!
-
-=== f1 ===
-
-  f1(self, a, b, c)
-
-=== f2
-
-f2(self, a, *b, c=123, d=1, **kwarrugs)
+{| class="wikitable" style="color:green; background-color:#ffffcc;" cellpadding="10"
+|-
+aaaaa
+|}
