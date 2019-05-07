@@ -1,7 +1,6 @@
 ----
-_DigolePrimitive__sendCommandToScreen
+_sendCommandToScreen(self, b)
 ----
-__DigolePrimitive__sendCommandToScreen(self, b)_
 
 send command to screen (MCD) (esc = 33) +
 (undocumented, "manualCommand" in arduino-lib) +
@@ -10,9 +9,8 @@ test: causes display to blackout until next power-on + +
 
 
 ----
-_DigolePrimitive__textAlignment
+_textAlignment(self, align)
 ----
-__DigolePrimitive__textAlignment(self, align)_
 
 Text Alignment(ALIGNd)  (esc = 62) +
 Command: ALIGN, follow a value 0,1 or 2, indicate how to align the text based on
@@ -23,72 +21,64 @@ tested: seems to have no effect at all (V4.2) -- WdW + +
 
 
 ----
-_checkInt
+_checkInt(self, var, varName, hiLimit=255, loLimit=0, rangeCheck=True)
 ----
-__checkInt(self, var, varName, hiLimit=255, loLimit=0, rangeCheck=True)_
 
 
 
 
 
 ----
-_getFileSize
+_getFileSize(self, fileName)
 ----
-__getFileSize(self, fileName)_
 
 return size in bytes of a file on disk: + +
 
 
 
 ----
-_readInt
+_readInt(self, n)
 ----
-__readInt(self, n)_
-
-
-
-
-
-----
-_sendCommand
-----
-__sendCommand(self, command, *args)_
 
 
 
 
 
 ----
-_sendFile
+_sendCommand(self, command, *args)
 ----
-__sendFile(self, fileName)_
+
+
+
+
+
+----
+_sendFile(self, fileName)
+----
 
 send conent of file on disk as raw data: + +
 
 
 
 ----
-_sendLargeFileSlowly
+_sendLargeFileSlowly(self, fileName)
 ----
-__sendLargeFileSlowly(self, fileName)_
-
-
-
-
-
-----
-_write
-----
-__write(self, v)_
 
 
 
 
 
 ----
-adjustLCDcontrast
+_write(self, v)
 ----
-_adjustLCDcontrast(self, percentage)_
+
+
+
+
+
+----
+adjustLCDcontrast(self, percentage)
+----
 
 (undocumented) (esc = 31) +
 Adjust LCD contrast(CTx)" +
@@ -99,9 +89,8 @@ controller only be adjustable by a hardware pot. + +
 
 
 ----
-backlightBrightness
+backlightBrightness(self, percentage)
 ----
-_backlightBrightness(self, percentage)_
 
 Backlight brightness(BLd)  (esc = 25) +
 The backlight brightness on all color LCD and MonoChrome GLCD modules! can be
@@ -113,9 +102,8 @@ tested: OK + +
 
 
 ----
-calibrateTouchScreen
+calibrateTouchScreen(self)
 ----
-_calibrateTouchScreen(self)_
 
 Calibrate touch screen(TUCHC) (esc = 45) +
 tested: OK + +
@@ -123,9 +111,8 @@ tested: OK + +
 
 
 ----
-changeCurrentFont
+changeCurrentFont(self, b)
 ----
-_changeCurrentFont(self, b)_
 
 Change current font(SFd)  (esc = 10) +
 tested: OK + +
@@ -133,9 +120,8 @@ tested: OK + +
 
 
 ----
-changeI2Caddress
+changeI2Caddress(self, b)
 ----
-_changeI2Caddress(self, b)_
 
 Change I2C address(SI2CAa) (esc = 6) +
 When you connect multiple modules on a I2C bus, every slave modules MUST be
@@ -148,9 +134,8 @@ you don't need to change it on the next power recycle. + +
 
 
 ----
-checkTouchScreen
+checkTouchScreen(self)
 ----
-_checkTouchScreen(self)_
 
 Read touch panel instantly(RPNXYI), check screen pressed" " +
 The 2 functions above will drive the module frozen until the touch screen pressed. If you
@@ -163,9 +148,8 @@ way to quote the touch screen if there were a free I/O pin on your master contro
 
 
 ----
-clearDrawWindow
+clearDrawWindow(self)
 ----
-_clearDrawWindow(self)_
 
 Clear draw window(WINCL)  (esc = 56) +
 Command: WINCL, clear the draw window use background color. +
@@ -174,9 +158,8 @@ tested: OK + +
 
 
 ----
-clearScreen
+clearScreen(self)
 ----
-_clearScreen(self)_
 
 Clear screen(CL)  (esc = 28) +
 Command:CL, clear the screen panel: use current background color to clear the
@@ -188,9 +171,8 @@ tested: OK + +
 
 
 ----
-configUGLCDadapter
+configUGLCDadapter(self, b1, b2, b3, b4, b5, b6, b7, b8)
 ----
-_configUGLCDadapter(self, b1, b2, b3, b4, b5, b6, b7, b8)_
 
 Config universal graphic LCD adapter(SLCDx...) (esc = 43) +
 see manual + +
@@ -198,9 +180,8 @@ see manual + +
 
 
 ----
-configurationShow
+configurationShow(self, f)
 ----
-_configurationShow(self, f)_
 
 Configuration show on/off(DCd)  (esc = 18) +
 In default, the module will show start screen when power on, and also show the
@@ -212,9 +193,8 @@ or 1, if d=0, the configuration will not show on the screen on next power on.
 
 
 ----
-delayAPeriod
+delayAPeriod(self, b)
 ----
-_delayAPeriod(self, b)_
 
 Delay a period(DLYx)  (esc = 59) +
 This command only available since V3.9, but this is a bug in V3.9: it will be
@@ -224,9 +204,8 @@ following with a byte of delay period, value 1 for about 0.25s. + +
 
 
 ----
-displayAsString
+displayAsString(self, v)
 ----
-_displayAsString(self, v)_
 
 Display a string (TTv) (esc = 1) +
 Command: TT. following with characters until value 0 received, the value 0 also
@@ -244,9 +223,8 @@ tested: OK + +
 
 
 ----
-downloadStartScreenToModule
+downloadStartScreenToModule(self, fileName)
 ----
-_downloadStartScreenToModule(self, fileName)_
 
 Download start screen to module(SSSl...d...)  (esc = 11) +
 Command: SSS, followed by 2 bytes of data length of start screen, then the data,
@@ -261,9 +239,8 @@ indicate the length of command set, their relationship is:  SSS (length+2)
 
 
 ----
-downloadStdUserFont
+downloadStdUserFont(self, index, fileName)
 ----
-_downloadStdUserFont(self, index, fileName)_
 
 Download standard user font(SUFnLd) (esc = 12) +
 (You can use "SF"+200~203 command to use these fonts which downloaded by this
@@ -274,18 +251,16 @@ after each 64 bytes of data send out, refer "Write data to flash" command
 
 
 ----
-downloadUserFont
+downloadUserFont(self, index, fileName)
 ----
-_downloadUserFont(self, index, fileName)_
 
 
 
 
 
 ----
-drawCircle
+drawCircle(self, x, y, r, f)
 ----
-_drawCircle(self, x, y, r, f)_
 
 Draw circle(CCxyrf) (esc = 29) +
 Command: CC, followed by the coordinate of circle center(x,y), then the radius,
@@ -297,9 +272,8 @@ tested: OK + +
 
 
 ----
-drawFilledRectangle
+drawFilledRectangle(self, x1, y1, x2, y2)
 ----
-_drawFilledRectangle(self, x1, y1, x2, y2)_
 
 Draw filled rectangle(FRx1y1x2y2) (esc = 15) +
 Command: FR, this function similar with "draw rectangle", but will use current
@@ -310,9 +284,8 @@ tested: OK + +
 
 
 ----
-drawImage
+drawImage(self, mode, x, y, w, h, imageData)
 ----
-_drawImage(self, mode, x, y, w, h, imageData)_
 
 Command: [e]DIM[m], followed by the top-left coordinate (x,y) of the image, then image
 width (w), height (h), then follow the image data (...d...). For details, please refer
@@ -322,9 +295,8 @@ tested: OK + +
 
 
 ----
-drawImageFile
+drawImageFile(self, mode, x, y, w, h, fileName)
 ----
-_drawImageFile(self, mode, x, y, w, h, fileName)_
 
 see drawImage, only data are read from file, thus saving a lot of memory.
 tested: OK + +
@@ -332,9 +304,8 @@ tested: OK + +
 
 
 ----
-drawLine
+drawLine(self, x1, y1, x2, y2)
 ----
-_drawLine(self, x1, y1, x2, y2)_
 
 Draw line (LNx1y1x2y2)  (esc = 16) +
 Command:LN, followed by two coordinates which indicate where the line drawing from
@@ -349,9 +320,8 @@ tested: OK + +
 
 
 ----
-drawLineTo
+drawLineTo(self, x, y)
 ----
-_drawLineTo(self, x, y)_
 
 Draw line to(LTxy)  (esc = 17) +
 Command:LT, followed by the destination coordinate (x,y) in pixels, this function
@@ -362,9 +332,8 @@ tested: OK + +
 
 
 ----
-drawPixel
+drawPixel(self, x, y)
 ----
-_drawPixel(self, x, y)_
 
 Draw a pixel(DPxy)  (esc = 20) +
 Command:DP, followed by x,y value in pixels. This function draw a pixel at (x,y)
@@ -376,9 +345,8 @@ tested: OK + +
 
 
 ----
-drawRectangle
+drawRectangle(self, x1, y1, x2, y2)
 ----
-_drawRectangle(self, x1, y1, x2, y2)_
 
 Draw rectangle(DRx1y1x2y2) (esc = 21) +
 Command: DR, followed by the top-left coordinate (x,y), and the right-bottom
@@ -389,9 +357,8 @@ tested: OK + +
 
 
 ----
-enableStartScreen
+enableStartScreen(self, f)
 ----
-_enableStartScreen(self, f)_
 
 Enable/disable start screen(DSSd)  (esc = 22) +
 Command: DSS, if the following value is 0, the start screen is not show up on
@@ -400,9 +367,8 @@ next power on. + +
 
 
 ----
-enhancedMoveCurrentPosition
+enhancedMoveCurrentPosition(self, x, y)
 ----
-_enhancedMoveCurrentPosition(self, x, y)_
 
 Enhanced move current position(ETPxy)  (esc = 3) +
 Command:ETP followed by x,y position in pixels, this function can adjust the text
@@ -413,9 +379,8 @@ tested: ONLY WORKS WELL IN VERTICAL DIRECTION; HORIZONTALLY THERE IS UNCONTROLLE
 
 
 ----
-eraseFlashMemoryInFlashChip
+eraseFlashMemoryInFlashChip(self, a, l)
 ----
-_eraseFlashMemoryInFlashChip(self, a, l)_
 
 Erase flash memory in flash chip(FLMERal) (esc = 49) +
 This command only applicable to external flash chip. +
@@ -429,9 +394,8 @@ that is the data from the erased block + +
 
 
 ----
-moveArea
+moveArea(self, x, y, w, h, ox, oy)
 ----
-_moveArea(self, x, y, w, h, ox, oy)_
 
 Move area on the screen(MAxywhOxOy) (esc = 32) +
 Command: MA, followed by the top-left coordinate of the area, then the area width
@@ -444,9 +408,8 @@ tested: OK + +
 
 
 ----
-moveCurrentPosition
+moveCurrentPosition(self, c, r)
 ----
-_moveCurrentPosition(self, c, r)_
 
 Move current position(TPxy) (esc = 24) +
 Command: TP, followed by c,r position, the c,r value is not refer to pixels, they
@@ -458,9 +421,8 @@ tested: OK + +
 
 
 ----
-movePositionOffset
+movePositionOffset(self, x, y)
 ----
-_movePositionOffset(self, x, y)_
 
 Move position offset(ETOxy)  (esc = 4) +
 Command: ETO, followed by x,y value in pixels, the range of x,y value is -127~127,
@@ -472,9 +434,8 @@ tested: OK + +
 
 
 ----
-movePositionToLast
+movePositionToLast(self)
 ----
-_movePositionToLast(self)_
 
 Move position to last(ETB) (esc = 2) +
 Command:ETB. after each character printed on screen, the current position is
@@ -487,9 +448,8 @@ tested: OK + +
 
 
 ----
-readAnalog
+readAnalog(self)
 ----
-_readAnalog(self)_
 
 Read analog(RDAUX) (esc = 47) +
 Connect the analog to the AUX pin on the 9pin header, then use this command to
@@ -500,9 +460,8 @@ represent 0~2.5V. Use this format to calculate the real voltage: V=d*2.5/4096.
 
 
 ----
-readClick
+readClick(self)
 ----
-_readClick(self)_
 
 Read a click event(RPNXYC)" " +
 Similar with above function, but the module will return the coordinate data after touch panel released.
@@ -510,9 +469,8 @@ Similar with above function, but the module will return the coordinate data afte
 
 
 ----
-readDataFromEeprom
+readDataFromEeprom(self, a, l)
 ----
-_readDataFromEeprom(self, a, l)_
 
 Read data from EEPROM(RDEPal)  (esc = 39) +
 Command: RDEP, followed by 2 bytes of address, 2 bytes of data length (MSB-LSB
@@ -523,9 +481,8 @@ all desired data from the port. + +
 
 
 ----
-readDataInFlashChip
+readDataInFlashChip(self, a, l)
 ----
-_readDataInFlashChip(self, a, l)_
 
 Read data in flash chip(FLMRDal)  (esc = 59) +
 This command only applicable to external flash chip. If the flash chip installed
@@ -537,9 +494,8 @@ from the communication port when data in module ready + +
 
 
 ----
-readTemperature
+readTemperature(self)
 ----
-_readTemperature(self)_
 
 Read temperature(RDTMP) (esc = 48) +
 This command read the temperature of the chip, the format to calculate the
@@ -549,9 +505,8 @@ the temperature on the chip may be affected by the backlight heat of LCD screen.
 
 
 ----
-readTouchScreen
+readTouchScreen(self)
 ----
-_readTouchScreen(self)_
 
 Read touched coordinate(RPNXYW)" " +
 After module received this command, the module will waiting until the touch panel pressed
@@ -561,9 +516,8 @@ master (x,y), alway return 4 bytes, 2 integer value, x first then y.
 
 
 ----
-readVoltage
+readVoltage(self)
 ----
-_readVoltage(self)_
 
 Read voltage(RDBAT) (esc = 46) +
 Connect a voltage on the Vbat pin on the 9pin header, then send command: RDBAT
@@ -576,9 +530,8 @@ needed. + +
 
 
 ----
-refreshScreenInstantly
+refreshScreenInstantly(self, f)
 ----
-_refreshScreenInstantly(self, f)_
 
 Refresh screen instantly(FSf)  (esc = 37) +
 Command: FS, followed by a byte of value 0 or 1. if value is 0, the module will
@@ -595,9 +548,8 @@ NOT tested, should work on BW display only + +
 
 
 ----
-resetDrawWindow
+resetDrawWindow(self)
 ----
-_resetDrawWindow(self)_
 
 Reset draw window(RSTDW)  (esc = 55) +
 Command: RSTDW; remove the current draw window, what the module do is set the
@@ -607,9 +559,8 @@ tested: OK + +
 
 
 ----
-runCommandSet
+runCommandSet(self, a)
 ----
-_runCommandSet(self, a)_
 
 Run command set(FLMCSa)  (esc = 52) +
 Command: FLMCS, followed by 3 bytes of address which indicate the beginning of
@@ -619,9 +570,8 @@ flash chip. + +
 
 
 ----
-sendDataToScreen
+sendDataToScreen(self, b)
 ----
-_sendDataToScreen(self, b)_
 
 send data to screen (MDT) (esc = 34) +
 (undocumented, "manualData" in arduino-lib) + +
@@ -629,9 +579,8 @@ send data to screen (MDT) (esc = 34) +
 
 
 ----
-setBackgroundColor
+setBackgroundColor(self, color)
 ----
-_setBackgroundColor(self, color)_
 
 Set background color(BGC)  (esc = 53) +
 Command: BGC, specify the one byte value of color (256 color depth,332 format)
@@ -643,9 +592,8 @@ WARNING: with a light background the display draws more current; if the supply
 
 
 ----
-setCurrentGraphicPosition
+setCurrentGraphicPosition(self, x, y)
 ----
-_setCurrentGraphicPosition(self, x, y)_
 
 Set current graphic position(GPxy)  (esc = 27) +
 Command:GP, followed by x,y value in pixels, this function is same with "ETP"
@@ -656,9 +604,8 @@ tested: OK + +
 
 
 ----
-setDrawDirection
+setDrawDirection(self, direction)
 ----
-_setDrawDirection(self, direction)_
 
 Set draw direction(SDdir) (esc = 9) +
 Command: SD, then follow by the 0,1,2,3 direction you want, the original
@@ -670,9 +617,8 @@ tested: OK + +
 
 
 ----
-setDrawMode
+setDrawMode(self, s)
 ----
-_setDrawMode(self, s)_
 
 Set draw mode(DMmode)  (esc = 35) +
 Command: DM, followed by a byte of draw mode which only one letter can be used
@@ -687,9 +633,8 @@ tested: OK + +
 
 
 ----
-setDrawWindow
+setDrawWindow(self, x, y, w, h)
 ----
-_setDrawWindow(self, x, y, w, h)_
 
 Set output/draw window(DWWINxywh)  (esc = 54) +
 Draw window was embedded since firmware version 3.2 and later, instead of output
@@ -706,9 +651,8 @@ tested: OK + +
 
 
 ----
-setForegroundColor
+setForegroundColor(self, c)
 ----
-_setForegroundColor(self, c)_
 
 convenience method +
 tested: OK + +
@@ -716,9 +660,8 @@ tested: OK + +
 
 
 ----
-setForegroundColor256
+setForegroundColor256(self, b)
 ----
-_setForegroundColor256(self, b)_
 
 Set foreground color(SCc) (esc = 5) +
 There are 2 commands to set foreground color: "SC" then follow by a byte to set
@@ -729,9 +672,8 @@ tested: OK + +
 
 
 ----
-setForegroundColorRGB
+setForegroundColorRGB(self, b)
 ----
-_setForegroundColorRGB(self, b)_
 
 Set foreground color(ESCrgb) (esc = 7) +
 There are 2 commands to set foreground color: "SC" then follow by a byte to set
@@ -742,9 +684,8 @@ tested: OK + +
 
 
 ----
-setImageBackgroundTransparent
+setImageBackgroundTransparent(self, f)
 ----
-_setImageBackgroundTransparent(self, f)_
 
 Set image's background transparent (TRANS 0/1)  (esc = 60) +
 When we show an image (256, 65K or 262K color) on the screen, the image occupy a
@@ -756,9 +697,8 @@ command, here is our logo shows on a blue background when TRANS=0 and TRANS=1:
 
 
 ----
-setLinePattern
+setLinePattern(self, b)
 ----
-_setLinePattern(self, b)_
 
 Set line pattern(SLPb)  (esc = 14) +
 Command: SLP, followed by a byte indicate which pixel should display or not, there
@@ -772,9 +712,8 @@ tested: OK + +
 
 
 ----
-setScreenInverse
+setScreenInverse(self, f)
 ----
-_setScreenInverse(self, f)_
 
 Set screen Normal/Inverse(INV0/1)  (esc = 40) +
 Command:INV, follow a byte of value 0 or 1 to indicate the screen content normal
@@ -785,9 +724,8 @@ tested: no effect on colour screen, should work on BW display only
 
 
 ----
-setSpiMode
+setSpiMode(self, mode)
 ----
-_setSpiMode(self, mode)_
 
 Set SPI mode(SPIMD0~3) (esc = 57) +
 There are 4 mode for SPI, based on the Clock polarity and phase, the default is
@@ -798,9 +736,8 @@ only available on firmware V3.4 and later. + +
 
 
 ----
-textReturn
+textReturn(self)
 ----
-_textReturn(self)_
 
 text return (TRT) (esc = 26) +
 tested: OK + +
@@ -808,9 +745,8 @@ tested: OK + +
 
 
 ----
-textcursor
+textcursor(self, f)
 ----
-_textcursor(self, f)_
 
 TextCursor(CSf)  (esc = 30) +
 Command: CS, followed by a value 0 or 1, if f=1, the module will show a small
@@ -824,18 +760,16 @@ tested: no effect seen + +
 
 
 ----
-turnBackOn
+turnBackOn(self)
 ----
-_turnBackOn(self)_
 
 
 
 
 
 ----
-turnMcuOff
+turnMcuOff(self)
 ----
-_turnMcuOff(self)_
 
 Turn MCU off(DNMCU)  (esc = 42) +
 Command: DNMCU, no following data needed, the module will check if there were more
@@ -848,9 +782,8 @@ The screen will keep on, and all content on the screen unchanged when MCU off.
 
 
 ----
-turnModuleOff
+turnModuleOff(self)
 ----
-_turnModuleOff(self)_
 
 Turn module off(DNALL)  (esc = 41) +
 This command put all power off: backlight off, screen off, MCU enter deep sleep,
@@ -862,9 +795,8 @@ tested: OK + +
 
 
 ----
-turnScreenOn
+turnScreenOn(self, f)
 ----
-_turnScreenOn(self, f)_
 
 Turn screen on +
 Command: SOO, followed by a byte value 0/1, when d=0, the screen and the backlight
@@ -876,9 +808,8 @@ then turn on later. + +
 
 
 ----
-useUserFontInFlashChip
+useUserFontInFlashChip(self, address)
 ----
-_useUserFontInFlashChip(self, address)_
 
 Use user font in flash chip(SFFa)" " +
 Command: SFF, follow by 3 bytes of address which the font data in flash chip start from.
@@ -886,9 +817,8 @@ Command: SFF, follow by 3 bytes of address which the font data in flash chip sta
 
 
 ----
-videoBox
+videoBox(self, x, y, w, h, f, videoData)
 ----
-_videoBox(self, x, y, w, h, f, videoData)_
 
 Video Box (VIDEOxywh/....data) (esc = 61) +
 This command let user to send raw image data to the LCD panel directly, after
@@ -903,9 +833,8 @@ NOT tested + +
 
 
 ----
-writeDataToEeprom
+writeDataToEeprom(self, a, l, data)
 ----
-_writeDataToEeprom(self, a, l, data)_
 
 Write data to EEPROM(WREPal...d...) (esc = 38) +
 Command: WREP, followed by 2 bytes of address, 2 bytes of data length (MSB-LSB
@@ -914,9 +843,8 @@ format), then the data. + +
 
 
 ----
-writeDataToFlash
+writeDataToFlash(self, a, l, data)
 ----
-_writeDataToFlash(self, a, l, data)_
 
 Write data to flash(FLMWRal...d...)  (esc = 51) +
 This command applicable to internal 16KB flash or external flash chip. Command:
