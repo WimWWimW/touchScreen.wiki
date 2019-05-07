@@ -1,6 +1,8 @@
 --
 class DigolePrimitive:
-------
+--
+*metods:*
+----
 _write(self, v)
 ----
 
