@@ -3,10 +3,10 @@
 ----
 _sendCommand(command, args):
 ----
-[indent=5]
-    command: ...
-    args: ...
-[/indent]
+
+:command: ...
+:args: ...
+
 
 
 ----
