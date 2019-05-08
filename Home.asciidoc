@@ -6,4 +6,5 @@
 * command: (bytes) the short code string that identifies the command (see the https://www.digole.com/images/file/Tech_Data/Digole_Serial_Display_Adapter-Manual.pdf[programming manual])
 * args: ...
 
-CAUTION: not tested
+* [*] tested OK
+* [ ] not tested
