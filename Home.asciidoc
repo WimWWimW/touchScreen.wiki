@@ -15,6 +15,7 @@ args:: ...
 return size in bytes of a file on disk: +
 
 * [ ] not tested yet
+
 //-
 fileName:: (string) name of the file
 
