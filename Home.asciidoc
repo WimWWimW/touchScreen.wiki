@@ -14,9 +14,9 @@ args:: ...
 
 return size in bytes of a file on disk: +
 
-fileName:: (string) name of the file
-
 * [ ] not tested yet
+
+fileName:: (string) name of the file
 
 === _sendFile(fileName):
 
