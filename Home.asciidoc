@@ -1,8 +1,12 @@
 = class DigoleBasic: =
-
 *methods:*
 
+***
+
 === _sendCommand(command, args):
+
+
+
 
 //-
 _parameters:_
@@ -11,6 +15,7 @@ command:: ...
 args:: ...
 
 
+***
 
 === _getFileSize(fileName):
 
@@ -24,7 +29,7 @@ _parameters:_
 fileName:: (string) name of the file
 
 
-...
+***
 
 === _sendFile(fileName):
 
@@ -36,6 +41,9 @@ send conent of file on disk as raw data: +
 _parameters:_
 
 fileName:: (string) name of the file
+
+
+***
 
 === _sendLargeFileSlowly(fileName):
 
@@ -50,6 +58,9 @@ _parameters:_
 fileName:: (string) name of the file
 
 === Text functions
+
+
+***
 
 === displayAsString(v):
 
@@ -72,6 +83,9 @@ _parameters:_
 
 v:: (any tpe convertible to string) ...
 
+
+***
+
 === textReturn():
 
 text return (TRT) (esc = 26) +
@@ -82,6 +96,9 @@ text return (TRT) (esc = 26) +
 _parameters:_
 
 
+
+
+***
 
 === moveCurrentPosition(c, r):
 
@@ -97,7 +114,10 @@ is: 0,0. +
 _parameters:_
 
 c:: (byte) colour
-r:: (byte) red,
+r:: (integer) radius
+
+
+***
 
 === enhancedMoveCurrentPosition(x, y):
 
@@ -112,6 +132,9 @@ _parameters:_
 
 x:: (integer) x-position,
 y:: (integer) y-position,
+
+
+***
 
 === movePositionToLast():
 
@@ -129,6 +152,9 @@ _parameters:_
 
 
 
+
+***
+
 === movePositionOffset(x, y):
 
 Move position offset(ETOxy)  (esc = 4) +
@@ -144,6 +170,9 @@ _parameters:_
 
 x:: (integer) x-position,
 y:: (integer) y-position,
+
+
+***
 
 === textcursor(f):
 
@@ -164,6 +193,9 @@ f:: (boolean) logical-flag
 
 === Graphics
 
+
+***
+
 === setCurrentGraphicPosition(x, y):
 
 Set current graphic position(GPxy)  (esc = 27) +
@@ -178,6 +210,9 @@ _parameters:_
 
 x:: (integer) x-position,
 y:: (integer) y-position,
+
+
+***
 
 === drawPixel(x, y):
 
@@ -194,6 +229,9 @@ _parameters:_
 
 x:: (integer) x-position,
 y:: (integer) y-position,
+
+
+***
 
 === drawLine(x1, y1, x2, y2):
 
@@ -216,6 +254,9 @@ y1:: (integer) y-position,
 x2:: (integer) x-position,
 y2:: (integer) y-position,
 
+
+***
+
 === drawLineTo(x, y):
 
 Draw line to(LTxy)  (esc = 17) +
@@ -230,6 +271,9 @@ _parameters:_
 
 x:: (integer) x-position,
 y:: (integer) y-position,
+
+
+***
 
 === drawRectangle(x1, y1, x2, y2):
 
@@ -248,6 +292,9 @@ y1:: (integer) y-position,
 x2:: (integer) x-position,
 y2:: (integer) y-position,
 
+
+***
+
 === drawFilledRectangle(x1, y1, x2, y2):
 
 Draw filled rectangle(FRx1y1x2y2) (esc = 15) +
@@ -265,6 +312,9 @@ y1:: (integer) y-position,
 x2:: (integer) x-position,
 y2:: (integer) y-position,
 
+
+***
+
 === drawCircle(x, y, r, f):
 
 Draw circle(CCxyrf) (esc = 29) +
@@ -280,8 +330,11 @@ _parameters:_
 
 x:: (integer) x-position,
 y:: (integer) y-position,
-r:: (byte) red,
+r:: (integer) radius
 f:: (boolean) logical-flag
+
+
+***
 
 === drawImage(mode, x, y, w, h, imageData):
 
@@ -301,6 +354,9 @@ w:: (integer) width,
 h:: (integer) height,
 imageData:: ...
 
+
+***
+
 === drawImageFile(mode, x, y, w, h, fileName):
 
 see drawImage, only data are read from file, thus saving a lot of memory.
@@ -316,6 +372,9 @@ y:: (integer) y-position,
 w:: (integer) width,
 h:: (integer) height,
 fileName:: (string) name of the file
+
+
+***
 
 === videoBox(x, y, w, h, f, videoData):
 
@@ -341,6 +400,9 @@ h:: (integer) height,
 f:: (boolean) logical-flag
 videoData:: ...
 
+
+***
+
 === moveArea(x, y, w, h, ox, oy):
 
 Move area on the screen(MAxywhOxOy) (esc = 32) +
@@ -364,6 +426,9 @@ oy:: ...
 
 === Graphic Settings
 
+
+***
+
 === clearScreen():
 
 Clear screen(CL)  (esc = 28) +
@@ -379,6 +444,9 @@ _parameters:_
 
 
 
+
+***
+
 === setBackgroundColor(color):
 
 Set background color(BGC)  (esc = 53) +
@@ -392,6 +460,9 @@ _parameters:_
 
 color:: ...
 
+
+***
+
 === setForegroundColor(c):
 
 convenience method +
@@ -402,6 +473,9 @@ convenience method +
 _parameters:_
 
 c:: (byte) colour
+
+
+***
 
 === setForegroundColor256(b):
 
@@ -417,6 +491,9 @@ _parameters:_
 
 b:: (byte) blue,
 
+
+***
+
 === setForegroundColorRGB(b):
 
 Set foreground color(ESCrgb) (esc = 7) +
@@ -430,6 +507,9 @@ different value for these display module: 0 and 1. +
 _parameters:_
 
 b:: (byte) blue,
+
+
+***
 
 === setLinePattern(b):
 
@@ -448,6 +528,9 @@ _parameters:_
 
 b:: (byte) blue,
 
+
+***
+
 === setDrawDirection(direction):
 
 Set draw direction(SDdir) (esc = 9) +
@@ -462,6 +545,9 @@ direction is: d%4, means, value 4 is 0 direction, and 5 is 1 direction...
 _parameters:_
 
 direction:: ...
+
+
+***
 
 === setDrawMode(s):
 
@@ -480,6 +566,9 @@ will not clear the char box. +
 _parameters:_
 
 s:: (string) string
+
+
+***
 
 === setDrawWindow(x, y, w, h):
 
@@ -504,6 +593,9 @@ y:: (integer) y-position,
 w:: (integer) width,
 h:: (integer) height,
 
+
+***
+
 === resetDrawWindow():
 
 Reset draw window(RSTDW)  (esc = 55) +
@@ -517,6 +609,9 @@ _parameters:_
 
 
 
+
+***
+
 === clearDrawWindow():
 
 Clear draw window(WINCL)  (esc = 56) +
@@ -528,6 +623,9 @@ Command: WINCL, clear the draw window use background color. +
 _parameters:_
 
 
+
+
+***
 
 === setImageBackgroundTransparent(f):
 
@@ -546,6 +644,9 @@ _parameters:_
 f:: (boolean) logical-flag
 
 === Monochrome
+
+
+***
 
 === refreshScreenInstantly(f):
 
@@ -568,6 +669,9 @@ _parameters:_
 
 f:: (boolean) logical-flag
 
+
+***
+
 === setScreenInverse(f):
 
 Set screen Normal/Inverse(INV0/1)  (esc = 40) +
@@ -584,6 +688,9 @@ f:: (boolean) logical-flag
 
 === Font management
 
+
+***
+
 === changeCurrentFont(b):
 
 Change current font(SFd)  (esc = 10) +
@@ -595,6 +702,9 @@ _parameters:_
 
 b:: (byte) blue,
 
+
+***
+
 === downloadUserFont(index, fileName):
 
 
@@ -605,6 +715,9 @@ _parameters:_
 
 index:: ...
 fileName:: (string) name of the file
+
+
+***
 
 === downloadStdUserFont(index, fileName):
 
@@ -622,6 +735,9 @@ _parameters:_
 index:: ...
 fileName:: (string) name of the file
 
+
+***
+
 === useUserFontInFlashChip(address):
 
 Use user font in flash chip(SFFa)" " +
@@ -635,6 +751,9 @@ _parameters:_
 address:: ...
 
 === Command sets
+
+
+***
 
 === runCommandSet(a):
 
@@ -652,6 +771,9 @@ a:: (unsigned int) address
 
 === EEPROM utilities
 
+
+***
+
 === writeDataToEeprom(a, l, data):
 
 Write data to EEPROM(WREPal...d...) (esc = 38) +
@@ -666,6 +788,9 @@ _parameters:_
 a:: (unsigned int) address
 l:: (unsigned int) size
 data:: ...
+
+
+***
 
 === readDataFromEeprom(a, l):
 
@@ -695,6 +820,9 @@ l:: (unsigned int) size
 
 === read out the data saved in the internal flash memory.
 
+
+***
+
 === writeDataToFlash(a, l, data):
 
 Write data to flash(FLMWRal...d...)  (esc = 51) +
@@ -712,6 +840,9 @@ a:: (unsigned int) address
 l:: (unsigned int) size
 data:: ...
 
+
+***
+
 === readDataInFlashChip(a, l):
 
 Read data in flash chip(FLMRDal)  (esc = 59) +
@@ -728,6 +859,9 @@ _parameters:_
 
 a:: (unsigned int) address
 l:: (unsigned int) size
+
+
+***
 
 === eraseFlashMemoryInFlashChip(a, l):
 
@@ -750,6 +884,9 @@ l:: (unsigned int) size
 
 === Touch panel
 
+
+***
+
 === calibrateTouchScreen():
 
 Calibrate touch screen(TUCHC) (esc = 45) +
@@ -760,6 +897,9 @@ Calibrate touch screen(TUCHC) (esc = 45) +
 _parameters:_
 
 
+
+
+***
 
 === readTouchScreen():
 
@@ -775,6 +915,9 @@ _parameters:_
 
 
 
+
+***
+
 === readClick():
 
 Read a click event(RPNXYC)" " +
@@ -786,6 +929,9 @@ Similar with above function, but the module will return the coordinate data afte
 _parameters:_
 
 
+
+
+***
 
 === checkTouchScreen():
 
@@ -804,6 +950,9 @@ _parameters:_
 
 
 
+
+***
+
 === readVoltage():
 
 Read voltage(RDBAT) (esc = 46) +
@@ -821,6 +970,9 @@ _parameters:_
 
 
 
+
+***
+
 === readAnalog():
 
 Read analog(RDAUX) (esc = 47) +
@@ -835,6 +987,9 @@ represent 0~2.5V. Use this format to calculate the real voltage: V=d*2.5/4096.
 _parameters:_
 
 
+
+
+***
 
 === readTemperature():
 
@@ -852,6 +1007,9 @@ _parameters:_
 
 === Power management
 
+
+***
+
 === backlightBrightness(percentage):
 
 Backlight brightness(BLd)  (esc = 25) +
@@ -866,6 +1024,9 @@ on all OLED modules are not adjust-able. +
 _parameters:_
 
 percentage:: ...
+
+
+***
 
 === turnScreenOn(f):
 
@@ -882,6 +1043,9 @@ then turn on later. +
 _parameters:_
 
 f:: (boolean) logical-flag
+
+
+***
 
 === turnMcuOff():
 
@@ -900,6 +1064,9 @@ _parameters:_
 
 
 
+
+***
+
 === turnModuleOff():
 
 Turn module off(DNALL)  (esc = 41) +
@@ -915,6 +1082,9 @@ _parameters:_
 
 
 
+
+***
+
 === turnBackOn():
 
 
@@ -926,6 +1096,9 @@ _parameters:_
 
 
 === Configuration
+
+
+***
 
 === downloadStartScreenToModule(fileName):
 
@@ -946,6 +1119,9 @@ _parameters:_
 
 fileName:: (string) name of the file
 
+
+***
+
 === setSpiMode(mode):
 
 Set SPI mode(SPIMD0~3) (esc = 57) +
@@ -960,6 +1136,9 @@ only available on firmware V3.4 and later. +
 _parameters:_
 
 mode:: ...
+
+
+***
 
 === configurationShow(f):
 
@@ -977,6 +1156,9 @@ _parameters:_
 
 f:: (boolean) logical-flag
 
+
+***
+
 === enableStartScreen(f):
 
 Enable/disable start screen(DSSd)  (esc = 22) +
@@ -989,6 +1171,9 @@ next power on. +
 _parameters:_
 
 f:: (boolean) logical-flag
+
+
+***
 
 === changeI2Caddress(b):
 
@@ -1007,6 +1192,9 @@ _parameters:_
 
 b:: (byte) blue,
 
+
+***
+
 === adjustLCDcontrast(percentage):
 
 (undocumented) (esc = 31) +
@@ -1021,6 +1209,9 @@ controller only be adjustable by a hardware pot. +
 _parameters:_
 
 percentage:: ...
+
+
+***
 
 === configUGLCDadapter(b1, b2, b3, b4, b5, b6, b7, b8):
 
@@ -1043,6 +1234,9 @@ b8:: (byte) blue,
 
 === other functions
 
+
+***
+
 === delayAPeriod(b):
 
 Delay a period(DLYx)  (esc = 59) +
@@ -1056,6 +1250,9 @@ following with a byte of delay period, value 1 for about 0.25s. +
 _parameters:_
 
 b:: (byte) blue,
+
+
+***
 
 === sendDataToScreen(b):
 
