@@ -7,6 +7,7 @@
 
 //-
 _parameters:_
+
 command:: ...
 args:: ...
 
@@ -18,6 +19,7 @@ return size in bytes of a file on disk: +
 
 //-
 _parameters:_
+
 fileName:: (string) name of the file
 
 === _sendFile(fileName):
@@ -28,6 +30,7 @@ send conent of file on disk as raw data: +
 
 //-
 _parameters:_
+
 fileName:: (string) name of the file
 
 === _sendLargeFileSlowly(fileName):
@@ -39,6 +42,7 @@ to transmission pace. +
 
 //-
 _parameters:_
+
 fileName:: (string) name of the file
 
 === Text functions
@@ -61,6 +65,7 @@ current line, use 10 and 13 move to the beginning of next line. Display a string
 
 //-
 _parameters:_
+
 v:: (any tpe convertible to string) ...
 
 === textReturn():
@@ -71,6 +76,7 @@ text return (TRT) (esc = 26) +
 
 //-
 _parameters:_
+
 
 
 === moveCurrentPosition(c, r):
@@ -85,6 +91,7 @@ is: 0,0. +
 
 //-
 _parameters:_
+
 c:: (byte) colour
 r:: (byte) red,
 
@@ -98,6 +105,7 @@ position as pixels on screen. The top-left position is: 0,0. +
 
 //-
 _parameters:_
+
 x:: (integer) x-position,
 y:: (integer) y-position,
 
@@ -116,6 +124,7 @@ use move position offset command, it move the last position 2 pixels right.
 _parameters:_
 
 
+
 === movePositionOffset(x, y):
 
 Move position offset(ETOxy)  (esc = 4) +
@@ -128,6 +137,7 @@ is:36,35. +
 
 //-
 _parameters:_
+
 x:: (integer) x-position,
 y:: (integer) y-position,
 
@@ -145,6 +155,7 @@ massed when module blinking the cursor. +
 
 //-
 _parameters:_
+
 f:: (boolean) logical-flag
 
 === Graphics
@@ -160,6 +171,7 @@ text position are separated. +
 
 //-
 _parameters:_
+
 x:: (integer) x-position,
 y:: (integer) y-position,
 
@@ -175,6 +187,7 @@ position. This function doesn't change CGP. +
 
 //-
 _parameters:_
+
 x:: (integer) x-position,
 y:: (integer) y-position,
 
@@ -193,6 +206,7 @@ eg.: draw a line from (30,40) to (200,300), the command sequence is this:
 
 //-
 _parameters:_
+
 x1:: (integer) x-position,
 y1:: (integer) y-position,
 x2:: (integer) x-position,
@@ -209,6 +223,7 @@ function.  The CGP moves to (x,y). +
 
 //-
 _parameters:_
+
 x:: (integer) x-position,
 y:: (integer) y-position,
 
@@ -223,6 +238,7 @@ and line pattern.  The CGP move to (x2,y2). +
 
 //-
 _parameters:_
+
 x1:: (integer) x-position,
 y1:: (integer) y-position,
 x2:: (integer) x-position,
@@ -239,6 +255,7 @@ moves to (x2,y2). +
 
 //-
 _parameters:_
+
 x1:: (integer) x-position,
 y1:: (integer) y-position,
 x2:: (integer) x-position,
@@ -256,6 +273,7 @@ line pattern.  The CGP move to (x,y). +
 
 //-
 _parameters:_
+
 x:: (integer) x-position,
 y:: (integer) y-position,
 r:: (byte) red,
@@ -271,6 +289,7 @@ to the manual +
 
 //-
 _parameters:_
+
 mode:: ...
 x:: (integer) x-position,
 y:: (integer) y-position,
@@ -286,6 +305,7 @@ see drawImage, only data are read from file, thus saving a lot of memory.
 
 //-
 _parameters:_
+
 mode:: ...
 x:: (integer) x-position,
 y:: (integer) y-position,
@@ -309,6 +329,7 @@ NOT tested +
 
 //-
 _parameters:_
+
 x:: (integer) x-position,
 y:: (integer) y-position,
 w:: (integer) width,
@@ -329,6 +350,7 @@ This function is useful to scroll screen in 4 directions. +
 
 //-
 _parameters:_
+
 x:: (integer) x-position,
 y:: (integer) y-position,
 w:: (integer) width,
@@ -352,6 +374,7 @@ position to 0, draw mode to 'C', draw window to full  screen, line pattern to
 _parameters:_
 
 
+
 === setBackgroundColor(color):
 
 Set background color(BGC)  (esc = 53) +
@@ -362,6 +385,7 @@ follow this command. eg.: set a red  background: "BGC\xE0". +
 
 //-
 _parameters:_
+
 color:: ...
 
 === setForegroundColor(c):
@@ -372,6 +396,7 @@ convenience method +
 
 //-
 _parameters:_
+
 c:: (byte) colour
 
 === setForegroundColor256(b):
@@ -385,6 +410,7 @@ different value for these display module: 0 and 1. +
 
 //-
 _parameters:_
+
 b:: (byte) blue,
 
 === setForegroundColorRGB(b):
@@ -398,6 +424,7 @@ different value for these display module: 0 and 1. +
 
 //-
 _parameters:_
+
 b:: (byte) blue,
 
 === setLinePattern(b):
@@ -414,6 +441,7 @@ if the bit is 0, that pixel will not displayed.  If the line pattern value is:
 
 //-
 _parameters:_
+
 b:: (byte) blue,
 
 === setDrawDirection(direction):
@@ -428,6 +456,7 @@ direction is: d%4, means, value 4 is 0 direction, and 5 is 1 direction...
 
 //-
 _parameters:_
+
 direction:: ...
 
 === setDrawMode(s):
@@ -445,6 +474,7 @@ will not clear the char box. +
 
 //-
 _parameters:_
+
 s:: (string) string
 
 === setDrawWindow(x, y, w, h):
@@ -464,6 +494,7 @@ pixels. +
 
 //-
 _parameters:_
+
 x:: (integer) x-position,
 y:: (integer) y-position,
 w:: (integer) width,
@@ -481,6 +512,7 @@ new draw window to full screen. +
 _parameters:_
 
 
+
 === clearDrawWindow():
 
 Clear draw window(WINCL)  (esc = 56) +
@@ -490,6 +522,7 @@ Command: WINCL, clear the draw window use background color. +
 
 //-
 _parameters:_
+
 
 
 === setImageBackgroundTransparent(f):
@@ -505,6 +538,7 @@ command, here is our logo shows on a blue background when TRANS=0 and TRANS=1:
 
 //-
 _parameters:_
+
 f:: (boolean) logical-flag
 
 === Monochrome
@@ -527,6 +561,7 @@ NOT tested, should work on BW display only +
 
 //-
 _parameters:_
+
 f:: (boolean) logical-flag
 
 === setScreenInverse(f):
@@ -540,6 +575,7 @@ content is affected instantly. +
 
 //-
 _parameters:_
+
 f:: (boolean) logical-flag
 
 === Font management
@@ -552,6 +588,7 @@ Change current font(SFd)  (esc = 10) +
 
 //-
 _parameters:_
+
 b:: (byte) blue,
 
 === downloadUserFont(index, fileName):
@@ -561,6 +598,7 @@ b:: (byte) blue,
 
 //-
 _parameters:_
+
 index:: ...
 fileName:: (string) name of the file
 
@@ -576,6 +614,7 @@ after each 64 bytes of data send out, refer "Write data to flash" command
 
 //-
 _parameters:_
+
 index:: ...
 fileName:: (string) name of the file
 
@@ -588,6 +627,7 @@ Command: SFF, follow by 3 bytes of address which the font data in flash chip sta
 
 //-
 _parameters:_
+
 address:: ...
 
 === Command sets
@@ -603,6 +643,7 @@ flash chip. +
 
 //-
 _parameters:_
+
 a:: (unsigned int) address
 
 === EEPROM utilities
@@ -617,6 +658,7 @@ format), then the data. +
 
 //-
 _parameters:_
+
 a:: (unsigned int) address
 l:: (unsigned int) size
 data:: ...
@@ -633,6 +675,7 @@ all desired data from the port. +
 
 //-
 _parameters:_
+
 a:: (unsigned int) address
 l:: (unsigned int) size
 
@@ -660,6 +703,7 @@ flash memory. +
 
 //-
 _parameters:_
+
 a:: (unsigned int) address
 l:: (unsigned int) size
 data:: ...
@@ -677,6 +721,7 @@ from the communication port when data in module ready +
 
 //-
 _parameters:_
+
 a:: (unsigned int) address
 l:: (unsigned int) size
 
@@ -695,6 +740,7 @@ that is the data from the erased block +
 
 //-
 _parameters:_
+
 a:: (unsigned int) address
 l:: (unsigned int) size
 
@@ -710,6 +756,7 @@ Calibrate touch screen(TUCHC) (esc = 45) +
 _parameters:_
 
 
+
 === readTouchScreen():
 
 Read touched coordinate(RPNXYW)" " +
@@ -723,6 +770,7 @@ master (x,y), alway return 4 bytes, 2 integer value, x first then y.
 _parameters:_
 
 
+
 === readClick():
 
 Read a click event(RPNXYC)" " +
@@ -732,6 +780,7 @@ Similar with above function, but the module will return the coordinate data afte
 
 //-
 _parameters:_
+
 
 
 === checkTouchScreen():
@@ -750,6 +799,7 @@ way to quote the touch screen if there were a free I/O pin on your master contro
 _parameters:_
 
 
+
 === readVoltage():
 
 Read voltage(RDBAT) (esc = 46) +
@@ -766,6 +816,7 @@ needed. +
 _parameters:_
 
 
+
 === readAnalog():
 
 Read analog(RDAUX) (esc = 47) +
@@ -780,6 +831,7 @@ represent 0~2.5V. Use this format to calculate the real voltage: V=d*2.5/4096.
 _parameters:_
 
 
+
 === readTemperature():
 
 Read temperature(RDTMP) (esc = 48) +
@@ -791,6 +843,7 @@ the temperature on the chip may be affected by the backlight heat of LCD screen.
 
 //-
 _parameters:_
+
 
 
 === Power management
@@ -807,6 +860,7 @@ on all OLED modules are not adjust-able. +
 
 //-
 _parameters:_
+
 percentage:: ...
 
 === turnScreenOn(f):
@@ -822,6 +876,7 @@ then turn on later. +
 
 //-
 _parameters:_
+
 f:: (boolean) logical-flag
 
 === turnMcuOff():
@@ -840,6 +895,7 @@ The screen will keep on, and all content on the screen unchanged when MCU off.
 _parameters:_
 
 
+
 === turnModuleOff():
 
 Turn module off(DNALL)  (esc = 41) +
@@ -854,6 +910,7 @@ wake up, the content on the screen unchanged. +
 _parameters:_
 
 
+
 === turnBackOn():
 
 
@@ -861,6 +918,7 @@ _parameters:_
 
 //-
 _parameters:_
+
 
 
 === Configuration
@@ -881,6 +939,7 @@ indicate the length of command set, their relationship is:  SSS (length+2)
 
 //-
 _parameters:_
+
 fileName:: (string) name of the file
 
 === setSpiMode(mode):
@@ -895,6 +954,7 @@ only available on firmware V3.4 and later. +
 
 //-
 _parameters:_
+
 mode:: ...
 
 === configurationShow(f):
@@ -910,6 +970,7 @@ or 1, if d=0, the configuration will not show on the screen on next power on.
 
 //-
 _parameters:_
+
 f:: (boolean) logical-flag
 
 === enableStartScreen(f):
@@ -922,6 +983,7 @@ next power on. +
 
 //-
 _parameters:_
+
 f:: (boolean) logical-flag
 
 === changeI2Caddress(b):
@@ -938,6 +1000,7 @@ you don't need to change it on the next power recycle. +
 
 //-
 _parameters:_
+
 b:: (byte) blue,
 
 === adjustLCDcontrast(percentage):
@@ -952,6 +1015,7 @@ controller only be adjustable by a hardware pot. +
 
 //-
 _parameters:_
+
 percentage:: ...
 
 === configUGLCDadapter(b1, b2, b3, b4, b5, b6, b7, b8):
@@ -963,6 +1027,7 @@ see manual +
 
 //-
 _parameters:_
+
 b1:: (byte) blue,
 b2:: (byte) blue,
 b3:: (byte) blue,
@@ -985,6 +1050,7 @@ following with a byte of delay period, value 1 for about 0.25s. +
 
 //-
 _parameters:_
+
 b:: (byte) blue,
 
 === sendDataToScreen(b):
@@ -996,5 +1062,6 @@ send data to screen (MDT) (esc = 34) +
 
 //-
 _parameters:_
+
 b:: (byte) blue,
 
