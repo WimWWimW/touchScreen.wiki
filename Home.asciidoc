@@ -1,15 +1,16 @@
 = class DigoleBasic: =
+
 *methods:*
+
 === _sendCommand(command, args):
-
-
-
 
 //-
 _parameters:_
 
 command:: ...
 args:: ...
+
+
 
 === _getFileSize(fileName):
 
@@ -21,6 +22,8 @@ return size in bytes of a file on disk: +
 _parameters:_
 
 fileName:: (string) name of the file
+
+
 
 === _sendFile(fileName):
 
