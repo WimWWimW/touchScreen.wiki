@@ -5,7 +5,7 @@
 
 === _sendCommand(command, args):
 
-
+Manual: 
 
 
 //-
@@ -19,7 +19,7 @@ args:: ...
 
 === _getFileSize(fileName):
 
-return size in bytes of a file on disk: +
+Manual: return size in bytes of a file on disk: +
 
 * [ ] not tested yet
 
@@ -33,7 +33,7 @@ fileName:: (string) name of the file
 
 === _sendFile(fileName):
 
-send conent of file on disk as raw data: +
+Manual: send conent of file on disk as raw data: +
 
 * [ ] not tested yet
 
@@ -47,7 +47,7 @@ fileName:: (string) name of the file
 
 === _sendLargeFileSlowly(fileName):
 
-Slowly send data for those commands that are sensitive +
+Manual: Slowly send data for those commands that are sensitive +
 to transmission pace. +
 
 * [ ] not tested yet
@@ -62,9 +62,9 @@ fileName:: (string) name of the file
 
 ***
 
-=== displayAsString(v):
+=== printText(v):
 
-Display a string (TTv) (esc = 1) +
+Manual: Display a string (TTv) (esc = 1) +
 Command: TT. following with characters until value 0 received, the value 0 also
 is the terminator of a regular string. This command display a giving string on
 the current position, the position adjusted automatically, if the position reach
@@ -88,7 +88,7 @@ v:: (any tpe convertible to string) ...
 
 === textReturn():
 
-text return (TRT) (esc = 26) +
+Manual: text return (TRT) (esc = 26) +
 
 * [*] tested: OK
 
@@ -100,9 +100,9 @@ _parameters:_
 
 ***
 
-=== moveCurrentPosition(c, r):
+=== setTextPosition(c, r):
 
-Move current position(TPxy) (esc = 24) +
+Manual: Move current position(TPxy) (esc = 24) +
 Command: TP, followed by c,r position, the c,r value is not refer to pixels, they
 are the column and row value that MCU calculated based on the font's size
 (usually use space size to calculate current font's size). The top-left position
@@ -119,13 +119,13 @@ r:: (integer) radius
 
 ***
 
-=== enhancedMoveCurrentPosition(x, y):
+=== setTextPositionExact(x, y):
 
-Enhanced move current position(ETPxy)  (esc = 3) +
+Manual: Enhanced move current position(ETPxy)  (esc = 3) +
 Command:ETP followed by x,y position in pixels, this function can adjust the text
 position as pixels on screen. The top-left position is: 0,0. +
 
-* [ ] tested: ONLY WORKS WELL IN VERTICAL DIRECTION; HORIZONTALLY THERE IS UNCONTROLLED         SCALING +
+* [ ] not tested yet
 
 //-
 _parameters:_
@@ -136,9 +136,9 @@ y:: (integer) y-position,
 
 ***
 
-=== movePositionToLast():
+=== returnToLastTextPos():
 
-Move position to last(ETB) (esc = 2) +
+Manual: Move position to last(ETB) (esc = 2) +
 Command:ETB. after each character printed on screen, the current position is
 adjust to new value, the MCU also remembered the last character's position, if
 you want print few characters at same position, you can use this function. eg.:
@@ -155,9 +155,9 @@ _parameters:_
 
 ***
 
-=== movePositionOffset(x, y):
+=== offsetTextPosition(x, y):
 
-Move position offset(ETOxy)  (esc = 4) +
+Manual: Move position offset(ETOxy)  (esc = 4) +
 Command: ETO, followed by x,y value in pixels, the range of x,y value is -127~127,
 it adjust the current position with the relative value. eg.: if current position
 is 46, 30, and the x=-10, y=5. after run this command, the new position
@@ -174,31 +174,32 @@ y:: (integer) y-position,
 
 ***
 
-=== textcursor(f):
+=== printTextAt(x, y, v, align):
 
-TextCursor(CSf)  (esc = 30) +
-Command: CS, followed by a value 0 or 1, if f=1, the module will show a small
-cursor at the current position, otherwise, no cursor displayed. +
-Sorry, the cursor on function not always work properly for some reason, for
-example, when the cursor show up, you clear the area where cursor in, the cursor
-is disappeared, but the module still think it's show up, this will make it
-massed when module blinking the cursor. +
+Manual: Text Alignment(ALIGNd)  (esc = 62) +
+Print text relative to (x, y), aligned according align. +
+Command: ALIGN, follow a value 0,1 or 2, indicate how to align the text based on
+the current position in the on coming display string (TT) command, value 0=left
+alignment (default), 1=middle alignment, 2=right alignment. +
 
-* [ ] tested: no effect seen
+* [*] tested: OK
 
 //-
 _parameters:_
 
-f:: (boolean) logical-flag
+x:: (integer) x-position,
+y:: (integer) y-position,
+v:: (any tpe convertible to string) ...
+align:: ...
 
 === Graphics
 
 
 ***
 
-=== setCurrentGraphicPosition(x, y):
+=== setGraphicPosition(x, y):
 
-Set current graphic position(GPxy)  (esc = 27) +
+Manual: Set current graphic position(GPxy)  (esc = 27) +
 Command:GP, followed by x,y value in pixels, this function is same with "ETP"
 since firmware V3.0 and later, but, in older version before V3.0, the CGP and
 text position are separated. +
@@ -216,7 +217,7 @@ y:: (integer) y-position,
 
 === drawPixel(x, y):
 
-Draw a pixel(DPxy)  (esc = 20) +
+Manual: Draw a pixel(DPxy)  (esc = 20) +
 Command:DP, followed by x,y value in pixels. This function draw a pixel at (x,y)
 position using foreground color (set by commands "SC" or "ESC"), the pixel also
 logic operate(draw mode, set by "DM" command) with existing pixel at same
@@ -235,7 +236,7 @@ y:: (integer) y-position,
 
 === drawLine(x1, y1, x2, y2):
 
-Draw line (LNx1y1x2y2)  (esc = 16) +
+Manual: Draw line (LNx1y1x2y2)  (esc = 16) +
 Command:LN, followed by two coordinates which indicate where the line drawing from
 and to (x1,y1)(x2,y2) in pixels, the foreground color and draw mode affect this
 function, also affected by line pattern (set by command "SLP"). The CGP also
@@ -259,7 +260,7 @@ y2:: (integer) y-position,
 
 === drawLineTo(x, y):
 
-Draw line to(LTxy)  (esc = 17) +
+Manual: Draw line to(LTxy)  (esc = 17) +
 Command:LT, followed by the destination coordinate (x,y) in pixels, this function
 draw a line from current position to (x,y), everything else same as "draw line"
 function.  The CGP moves to (x,y). +
@@ -275,9 +276,9 @@ y:: (integer) y-position,
 
 ***
 
-=== drawRectangle(x1, y1, x2, y2):
+=== drawRectangle(x1, y1, x2, y2, filled):
 
-Draw rectangle(DRx1y1x2y2) (esc = 21) +
+Manual: Draw rectangle(DRx1y1x2y2) (esc = 21) / Draw filled rectangle(FRx1y1x2y2) (esc = 15)
 Command: DR, followed by the top-left coordinate (x,y), and the right-bottom
 coordinate, all in pixels, this function affect  by foreground color, draw mode
 and line pattern.  The CGP move to (x2,y2). +
@@ -291,33 +292,14 @@ x1:: (integer) x-position,
 y1:: (integer) y-position,
 x2:: (integer) x-position,
 y2:: (integer) y-position,
-
-
-***
-
-=== drawFilledRectangle(x1, y1, x2, y2):
-
-Draw filled rectangle(FRx1y1x2y2) (esc = 15) +
-Command: FR, this function similar with "draw rectangle", but will use current
-foreground color, draw mode and line  pattern to fill this rectangle.  The CGP
-moves to (x2,y2). +
-
-* [*] tested: OK
-
-//-
-_parameters:_
-
-x1:: (integer) x-position,
-y1:: (integer) y-position,
-x2:: (integer) x-position,
-y2:: (integer) y-position,
+filled:: ...
 
 
 ***
 
 === drawCircle(x, y, r, f):
 
-Draw circle(CCxyrf) (esc = 29) +
+Manual: Draw circle(CCxyrf) (esc = 29) +
 Command: CC, followed by the coordinate of circle center(x,y), then the radius,
 the "f" is indicate the circle is filled or  not, if f=1, the circle is filled,
 this function is affected by foreground color and draw mode, but not affected by
@@ -338,7 +320,7 @@ f:: (boolean) logical-flag
 
 === drawImage(mode, x, y, w, h, imageData):
 
-Command: [e]DIM[m], followed by the top-left coordinate (x,y) of the image, then image
+Manual: Command: [e]DIM[m], followed by the top-left coordinate (x,y) of the image, then image
 width (w), height (h), then follow the image data (...d...). For details, please refer
 to the manual +
 
@@ -359,7 +341,7 @@ imageData:: ...
 
 === drawImageFile(mode, x, y, w, h, fileName):
 
-see drawImage, only data are read from file, thus saving a lot of memory.
+Manual: see drawImage, only data are read from file, thus saving a lot of memory.
 
 * [*] tested: OK
 
@@ -378,7 +360,7 @@ fileName:: (string) name of the file
 
 === videoBox(x, y, w, h, f, videoData):
 
-Video Box (VIDEOxywh/....data) (esc = 61) +
+Manual: Video Box (VIDEOxywh/....data) (esc = 61) +
 This command let user to send raw image data to the LCD panel directly, after
 command "VIDEO", followed by 2 integer data x, y to indicate the top-left position
 counted as pixels where of the video box, the available value of x,y are from 0
@@ -405,7 +387,7 @@ videoData:: ...
 
 === moveArea(x, y, w, h, ox, oy):
 
-Move area on the screen(MAxywhOxOy) (esc = 32) +
+Manual: Move area on the screen(MAxywhOxOy) (esc = 32) +
 Command: MA, followed by the top-left coordinate of the area, then the area width
 and height, all as pixels the Ox, and Oy are the offset refers to (x,y), it will
 move the area(x,y)-(x+width,y+height) to new top-left position of(x+Ox,y+Oy),
@@ -431,7 +413,7 @@ oy:: ...
 
 === clearScreen():
 
-Clear screen(CL)  (esc = 28) +
+Manual: Clear screen(CL)  (esc = 28) +
 Command:CL, clear the screen panel: use current background color to clear the
 screen.  This function also reset current font to 0, screen rotation to 0, x
 position to 0, draw mode to 'C', draw window to full  screen, line pattern to
@@ -449,7 +431,7 @@ _parameters:_
 
 === setBackgroundColor(color):
 
-Set background color(BGC)  (esc = 53) +
+Manual: Set background color(BGC)  (esc = 53) +
 Command: BGC, specify the one byte value of color (256 color depth,332 format)
 follow this command. eg.: set a red  background: "BGC\xE0". +
 
@@ -465,7 +447,9 @@ color:: ...
 
 === setForegroundColor(c):
 
-convenience method +
+Manual: There are 2 commands to set foreground color: "SC" then follow by a byte to set
+256 color depth, and "ESC" follow by 3 bytes to set 262K color depth. Only 2
+different value for these display module: 0 and 1. +
 
 * [*] tested: OK
 
@@ -477,43 +461,9 @@ c:: (byte) colour
 
 ***
 
-=== setForegroundColor256(b):
+=== setLineStyle(b):
 
-Set foreground color(SCc) (esc = 5) +
-There are 2 commands to set foreground color: "SC" then follow by a byte to set
-256 color depth, and "ESC" follow by 3 bytes to set 262K color depth. Only 2
-different value for these display module: 0 and 1. +
-
-* [*] tested: OK
-
-//-
-_parameters:_
-
-b:: (byte) blue,
-
-
-***
-
-=== setForegroundColorRGB(b):
-
-Set foreground color(ESCrgb) (esc = 7) +
-There are 2 commands to set foreground color: "SC" then follow by a byte to set
-256 color depth, and "ESC" follow by 3 bytes to set 262K color depth. Only 2
-different value for these display module: 0 and 1. +
-
-* [*] tested: OK
-
-//-
-_parameters:_
-
-b:: (byte) blue,
-
-
-***
-
-=== setLinePattern(b):
-
-Set line pattern(SLPb)  (esc = 14) +
+Manual: Set line pattern(SLPb)  (esc = 14) +
 Command: SLP, followed by a byte indicate which pixel should display or not, there
 are 8 bits in a byte, so when  drawing line, the module will repeat every 8 bits
 according to the line pattern value.  eg.: "SLP\x55" command will let the draw
@@ -531,9 +481,9 @@ b:: (byte) blue,
 
 ***
 
-=== setDrawDirection(direction):
+=== setOrientation(direction):
 
-Set draw direction(SDdir) (esc = 9) +
+Manual: Set draw direction(SDdir) (esc = 9) +
 Command: SD, then follow by the 0,1,2,3 direction you want, the original
 direction is 0, direction 1,2,3 represent  90,180 and 270 degree clockwise(also
 means turn display panel anti-clockwise). if the value out of {0~3}, the final
@@ -551,7 +501,7 @@ direction:: ...
 
 === setDrawMode(s):
 
-Set draw mode(DMmode)  (esc = 35) +
+Manual: Set draw mode(DMmode)  (esc = 35) +
 Command: DM, followed by a byte of draw mode which only one letter can be used
 from {C,|,!,~,&,^,O,o}. Draw mode is  used to tell the module how to display the
 color of pixel using current foreground color operating with the existing pixel,
@@ -572,7 +522,7 @@ s:: (string) string
 
 === setDrawWindow(x, y, w, h):
 
-Set output/draw window(DWWINxywh)  (esc = 54) +
+Manual: Set output/draw window(DWWINxywh)  (esc = 54) +
 Draw window was embedded since firmware version 3.2 and later, instead of output
 to full screen, user can set a smaller rectangle area as draw window, then all
 following output will be showing in this window and the coordinate also refers
@@ -598,7 +548,7 @@ h:: (integer) height,
 
 === resetDrawWindow():
 
-Reset draw window(RSTDW)  (esc = 55) +
+Manual: Reset draw window(RSTDW)  (esc = 55) +
 Command: RSTDW; remove the current draw window, what the module do is set the
 new draw window to full screen. +
 
@@ -614,7 +564,7 @@ _parameters:_
 
 === clearDrawWindow():
 
-Clear draw window(WINCL)  (esc = 56) +
+Manual: Clear draw window(WINCL)  (esc = 56) +
 Command: WINCL, clear the draw window use background color. +
 
 * [*] tested: OK
@@ -629,7 +579,7 @@ _parameters:_
 
 === setImageBackgroundTransparent(f):
 
-Set image's background transparent (TRANS 0/1)  (esc = 60) +
+Manual: Set image's background transparent (TRANS 0/1)  (esc = 60) +
 When we show an image (256, 65K or 262K color) on the screen, the image occupy a
 rectangle area, this command can change the image shape on the screen, the black
 pixels in the rectangle area can be transparent, in order to do this, just set
@@ -650,7 +600,7 @@ f:: (boolean) logical-flag
 
 === refreshScreenInstantly(f):
 
-Refresh screen instantly(FSf)  (esc = 37) +
+Manual: Refresh screen instantly(FSf)  (esc = 37) +
 Command: FS, followed by a byte of value 0 or 1. if value is 0, the module will
 not refresh the screen until it receive a  fresh screen command such as "FS2",
 if the value is 1, the module will refresh the screen from internal screen
@@ -674,7 +624,7 @@ f:: (boolean) logical-flag
 
 === setScreenInverse(f):
 
-Set screen Normal/Inverse(INV0/1)  (esc = 40) +
+Manual: Set screen Normal/Inverse(INV0/1)  (esc = 40) +
 Command:INV, follow a byte of value 0 or 1 to indicate the screen content normal
 or inverse, this command only  available on some monochrome module, and the
 content is affected instantly. +
@@ -691,9 +641,9 @@ f:: (boolean) logical-flag
 
 ***
 
-=== changeCurrentFont(b):
+=== setFont(b):
 
-Change current font(SFd)  (esc = 10) +
+Manual: Change current font(SFd)  (esc = 10) +
 
 * [*] tested: OK
 
@@ -705,24 +655,10 @@ b:: (byte) blue,
 
 ***
 
-=== downloadUserFont(index, fileName):
+=== uploadUserFont(index, fileName):
 
-
-
-
-//-
-_parameters:_
-
-index:: ...
-fileName:: (string) name of the file
-
-
-***
-
-=== downloadStdUserFont(index, fileName):
-
-Download standard user font(SUFnLd) (esc = 12) +
-(You can use "SF"+200~203 command to use these fonts which downloaded by this
+Manual: upload standard user font(SUFnLd) (esc = 12) +
+(You can use "SF"+200~203 command to use these fonts which uploaded by this
 command). Command: SUF, followed by a byte of the index number of user font space,
 then 2 bytes of data length of font, then the font data. 40ms delay is needed
 after each 64 bytes of data send out, refer "Write data to flash" command
@@ -740,7 +676,7 @@ fileName:: (string) name of the file
 
 === useUserFontInFlashChip(address):
 
-Use user font in flash chip(SFFa)" " +
+Manual: Use user font in flash chip(SFFa)" " +
 Command: SFF, follow by 3 bytes of address which the font data in flash chip start from.
 
 * [ ] not tested yet
@@ -757,7 +693,7 @@ address:: ...
 
 === runCommandSet(a):
 
-Run command set(FLMCSa)  (esc = 52) +
+Manual: Run command set(FLMCSa)  (esc = 52) +
 Command: FLMCS, followed by 3 bytes of address which indicate the beginning of
 command set, 3 bytes address format allow the module access all 2MB memory in
 flash chip. +
@@ -776,7 +712,7 @@ a:: (unsigned int) address
 
 === writeDataToEeprom(a, l, data):
 
-Write data to EEPROM(WREPal...d...) (esc = 38) +
+Manual: Write data to EEPROM(WREPal...d...) (esc = 38) +
 Command: WREP, followed by 2 bytes of address, 2 bytes of data length (MSB-LSB
 format), then the data. +
 
@@ -794,7 +730,7 @@ data:: ...
 
 === readDataFromEeprom(a, l):
 
-Read data from EEPROM(RDEPal)  (esc = 39) +
+Manual: Read data from EEPROM(RDEPal)  (esc = 39) +
 Command: RDEP, followed by 2 bytes of address, 2 bytes of data length (MSB-LSB
 format), after these 8 bytes of  command sent to the module, the master
 controller need to wait the data available on the communication port, read  out
@@ -825,7 +761,7 @@ l:: (unsigned int) size
 
 === writeDataToFlash(a, l, data):
 
-Write data to flash(FLMWRal...d...)  (esc = 51) +
+Manual: Write data to flash(FLMWRal...d...)  (esc = 51) +
 This command applicable to internal 16KB flash or external flash chip. Command:
 FLMWR, followed by 3 bytes of start address, 3 bytes of data length (MSB, LSB
 format), then the data. This command can write data to flash chip or internal
@@ -845,7 +781,7 @@ data:: ...
 
 === readDataInFlashChip(a, l):
 
-Read data in flash chip(FLMRDal)  (esc = 59) +
+Manual: Read data in flash chip(FLMRDal)  (esc = 59) +
 This command only applicable to external flash chip. If the flash chip installed
 on the board, you can use it to save user data, and read the data when you need
 it. Command: FLMRD, followed by 3 bytes of address, then 3 bytes of data length,
@@ -863,9 +799,9 @@ l:: (unsigned int) size
 
 ***
 
-=== eraseFlashMemoryInFlashChip(a, l):
+=== eraseFlashMemory(a, l):
 
-Erase flash memory in flash chip(FLMERal) (esc = 49) +
+Manual: Erase flash memory in flash chip(FLMERal) (esc = 49) +
 This command only applicable to external flash chip. +
 Only writing data to flash chip need this command, this command can erase only
 specific range of address on all ! color module. Because the erasing on the chip
@@ -889,7 +825,7 @@ l:: (unsigned int) size
 
 === calibrateTouchScreen():
 
-Calibrate touch screen(TUCHC) (esc = 45) +
+Manual: Calibrate touch screen(TUCHC) (esc = 45) +
 
 * [*] tested: OK
 
@@ -903,7 +839,7 @@ _parameters:_
 
 === readTouchScreen():
 
-Read touched coordinate(RPNXYW)" " +
+Manual: Read touched coordinate(RPNXYW)" " +
 After module received this command, the module will waiting until the touch panel pressed
 down, and then send the touched position which mapped to screen pixel's coordinate back to
 master (x,y), alway return 4 bytes, 2 integer value, x first then y.
@@ -920,7 +856,7 @@ _parameters:_
 
 === readClick():
 
-Read a click event(RPNXYC)" " +
+Manual: Read a click event(RPNXYC)" " +
 Similar with above function, but the module will return the coordinate data after touch panel released.
 
 * [ ] not tested yet
@@ -935,7 +871,7 @@ _parameters:_
 
 === checkTouchScreen():
 
-Read touch panel instantly(RPNXYI), check screen pressed" " +
+Manual: Read touch panel instantly(RPNXYI), check screen pressed" " +
 The 2 functions above will drive the module frozen until the touch screen pressed. If you
 only want to check the touch screen pressed or not, this is the function for the software,
 it returns a pair of out of range value of no press on touch screen.
@@ -955,7 +891,7 @@ _parameters:_
 
 === readVoltage():
 
-Read voltage(RDBAT) (esc = 46) +
+Manual: Read voltage(RDBAT) (esc = 46) +
 Connect a voltage on the Vbat pin on the 9pin header, then send command: RDBAT
 to module, the module will  return 2 bytes of data of voltage on the Vbat pin,
 MSB format, the unit is mV, the range is 0~10,000. eg.: if the 2 bytes  of value
@@ -975,7 +911,7 @@ _parameters:_
 
 === readAnalog():
 
-Read analog(RDAUX) (esc = 47) +
+Manual: Read analog(RDAUX) (esc = 47) +
 Connect the analog to the AUX pin on the 9pin header, then use this command to
 read it, we didn't adjust the 2 bytes result here, the data range is 0~4095, and
 represent 0~2.5V. Use this format to calculate the real voltage: V=d*2.5/4096.
@@ -993,7 +929,7 @@ _parameters:_
 
 === readTemperature():
 
-Read temperature(RDTMP) (esc = 48) +
+Manual: Read temperature(RDTMP) (esc = 48) +
 This command read the temperature of the chip, the format to calculate the
 temperature is: T=(653-(d*2500/4096))/2.1 degree C, d is the reading data. Note,
 the temperature on the chip may be affected by the backlight heat of LCD screen.
@@ -1012,7 +948,7 @@ _parameters:_
 
 === backlightBrightness(percentage):
 
-Backlight brightness(BLd)  (esc = 25) +
+Manual: Backlight brightness(BLd)  (esc = 25) +
 The backlight brightness on all color LCD and MonoChrome GLCD modules! can be
 adjusted continuously by use command: BL, followed by a byte of value 0~100, 0
 will turn backlight full off, and 100 will turn backlight full on. The backlight
@@ -1030,7 +966,7 @@ percentage:: ...
 
 === turnScreenOn(f):
 
-Turn screen on +
+Manual: Turn screen on +
 Command: SOO, followed by a byte value 0/1, when d=0, the screen and the backlight
 will be turned off immediately,  that will save much power on the module, this
 function work on all module.  On most of modules, the module only consume few mA
@@ -1049,7 +985,7 @@ f:: (boolean) logical-flag
 
 === turnMcuOff():
 
-Turn MCU off(DNMCU)  (esc = 42) +
+Manual: Turn MCU off(DNMCU)  (esc = 42) +
 Command: DNMCU, no following data needed, the module will check if there were more
 pending commands in buffer before entering sleep. If there were, the module will not
 enter sleep mode. The module wakes up automatically when new data are received, but if
@@ -1069,7 +1005,7 @@ _parameters:_
 
 === turnModuleOff():
 
-Turn module off(DNALL)  (esc = 41) +
+Manual: Turn module off(DNALL)  (esc = 41) +
 This command put all power off: backlight off, screen off, MCU enter deep sleep,
 the module will only consume <0.05mA of current, the wake up sequence is same
 with wake up MCU, the module will restore backlight and put screen on also after
@@ -1087,7 +1023,7 @@ _parameters:_
 
 === turnBackOn():
 
-
+Manual: 
 
 
 //-
@@ -1100,13 +1036,13 @@ _parameters:_
 
 ***
 
-=== downloadStartScreenToModule(fileName):
+=== uploadStartScreen(fileName):
 
-Download start screen to module(SSSl...d...)  (esc = 11) +
+Manual: upload start screen to module(SSSl...d...)  (esc = 11) +
 Command: SSS, followed by 2 bytes of data length of start screen, then the data,
 as described before, the data  structure are different for monochrome module and
 color module.  In V3.2 and earlier version on color module, the command set also
-need 2 bytes of data to indicate the command set  length, when you downloading
+need 2 bytes of data to indicate the command set  length, when you uploading
 this format of start screen to module, 2 bytes of length follow to SSS to
 indicate the  length of rest data, and in the rest of data, the first 2 bytes to
 indicate the length of command set, their relationship is:  SSS (length+2)
@@ -1122,9 +1058,25 @@ fileName:: (string) name of the file
 
 ***
 
+=== enableStartScreen(f):
+
+Manual: Enable/disable start screen(DSSd)  (esc = 22) +
+Command: DSS, if the following value is 0, the start screen is not show up on
+next power on. +
+
+* [ ] not tested yet
+
+//-
+_parameters:_
+
+f:: (boolean) logical-flag
+
+
+***
+
 === setSpiMode(mode):
 
-Set SPI mode(SPIMD0~3) (esc = 57) +
+Manual: Set SPI mode(SPIMD0~3) (esc = 57) +
 There are 4 mode for SPI, based on the Clock polarity and phase, the default is
 mode 0 (except V3.3, was mode 2). Command: SPIMD, follow a byte to indicate the
 new SPI mode, the module will use the new mode on next power up. This command
@@ -1140,9 +1092,9 @@ mode:: ...
 
 ***
 
-=== configurationShow(f):
+=== showConfiguration(f):
 
-Configuration show on/off(DCd)  (esc = 18) +
+Manual: Configuration show on/off(DCd)  (esc = 18) +
 In default, the module will show start screen when power on, and also show the
 current COM mode after start screen showed up, that will tell you what is the
 Baud on UART mode or the slave address on I2C mode. If you want to manage this
@@ -1159,25 +1111,9 @@ f:: (boolean) logical-flag
 
 ***
 
-=== enableStartScreen(f):
-
-Enable/disable start screen(DSSd)  (esc = 22) +
-Command: DSS, if the following value is 0, the start screen is not show up on
-next power on. +
-
-* [ ] not tested yet
-
-//-
-_parameters:_
-
-f:: (boolean) logical-flag
-
-
-***
-
 === changeI2Caddress(b):
 
-Change I2C address(SI2CAa) (esc = 6) +
+Manual: Change I2C address(SI2CAa) (esc = 6) +
 When you connect multiple modules on a I2C bus, every slave modules MUST be
 assigned with different address, this function can change the default address of
 0x27 to other value. This command only work at I2C COM mode, you can't use it at
@@ -1195,10 +1131,9 @@ b:: (byte) blue,
 
 ***
 
-=== adjustLCDcontrast(percentage):
+=== adjustContrast(percentage):
 
-(undocumented) (esc = 31) +
-Adjust LCD contrast(CTx)" +
+Manual: Adjust LCD contrast(CTx) (esc = 31) +
 Command:CT, followed by a byte of value 0~100, this command only effective for
 128*64 GLCD with ST7565 controller, The contrast on GLCD use KS0108 and ST7920
 controller only be adjustable by a hardware pot. +
@@ -1215,7 +1150,7 @@ percentage:: ...
 
 === configUGLCDadapter(b1, b2, b3, b4, b5, b6, b7, b8):
 
-Config universal graphic LCD adapter(SLCDx...) (esc = 43) +
+Manual: Config universal graphic LCD adapter(SLCDx...) (esc = 43) +
 see manual +
 
 * [ ] not tested yet
@@ -1239,7 +1174,7 @@ b8:: (byte) blue,
 
 === delayAPeriod(b):
 
-Delay a period(DLYx)  (esc = 59) +
+Manual: Delay a period(DLYx)  (esc = 59) +
 This command only available since V3.9, but this is a bug in V3.9: it will be
 halt if on I2C/SPI mode, fixed in V4.0. Command: "DLY", +
 following with a byte of delay period, value 1 for about 0.25s. +
@@ -1254,9 +1189,25 @@ b:: (byte) blue,
 
 ***
 
+=== sendCommandToScreen(b):
+
+Manual: send command to screen (MCD) (esc = 33) +
+(undocumented, "manualCommand" in arduino-lib) +
+test: causes display to blackout until next power-on +
+
+* [ ] not tested yet
+
+//-
+_parameters:_
+
+b:: (byte) blue,
+
+
+***
+
 === sendDataToScreen(b):
 
-send data to screen (MDT) (esc = 34) +
+Manual: send data to screen (MDT) (esc = 34) +
 (undocumented, "manualData" in arduino-lib) +
 
 * [ ] not tested yet
