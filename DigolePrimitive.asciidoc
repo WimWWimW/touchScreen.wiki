@@ -68,7 +68,7 @@ args:: extra arguments passed unchanged to the handler function
 
 *example (copyfileobj copied from shutil):*
 
-[souce, Python]
+[source, Python]
 ----
 def copyfileobj(fsrc, fdst, length=16*1024):
     """copy data from file-like object fsrc to file-like object fdst"""
