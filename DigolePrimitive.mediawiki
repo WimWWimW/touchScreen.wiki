@@ -10,16 +10,10 @@ This class implements the basic IO operations
 
 All output to the display passes here. For more reliable performance it is cut into
 64-byte pieces, send with a short wait state in between. +
-:;v
-:: bytes sequence 
-
-
 
 ; parameters
-
-:;v
-:: (any type) data written to the device
-
+:;- v
+:: bytes sequence 
 
 ----
 
