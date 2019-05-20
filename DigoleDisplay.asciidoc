@@ -1,0 +1,89 @@
+= class DigoleDisplay: =
+
+This class adds conveniency methods, but also an event stack (limited functionality).
+
+*methods:*
+
+***
+
+=== _print(args, end):
+
+print to display; syntax like python's print()
+
+
+***
+
+=== printBold(v):
+
+Prints v as bold face text. Note that this changes the drawmode to OR ('|')
+
+
+//-
+_parameters:_
+
+v:: (any type convertible to string)
+
+
+***
+
+=== printUnderlined(v):
+
+Prints v as underlined text. Note that this changes the drawmode to OR ('|').
+The underline effect us realized by oversprinting the underscore character.
+How well this works depends on the selected font. +
+
+
+//-
+_parameters:_
+
+v:: (any type convertible to string) 
+
+
+***
+
+=== cls():
+
+shorthand synonym of clearScreen() for interactive use +
+
+
+
+
+== redefine read functions to handle responses from the device:
+
+
+***
+
+=== checkTouchScreen():
+
+=== readAnalog():
+
+=== readClick():
+
+=== readTemperature():
+
+=== readTouchScreen():
+
+=== readVoltage():
+
+
+***
+
+=== waitUntilReady(timeOut):
+
+Wait until the device is responsive again. Use this after sending a large data file.
+
+
+//-
+_parameters:_
+
+timeOut:: millisecs
+
+
+***
+
+=== doCheck():
+
+function to be called at intervals to detect response events. +
+This is a software implementation that works better than the hardware interrupt penirq
+(but still not very well). +
+
