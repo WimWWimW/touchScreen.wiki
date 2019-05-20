@@ -25,7 +25,7 @@ Text after
 :: definition 2-1
 :: definition 2-2
 
-<code>
+<code language=python>
     def copyfileobj(fsrc, fdst, length=16*1024):
         """copy data from file-like object fsrc to file-like object fdst"""
         while 1:
