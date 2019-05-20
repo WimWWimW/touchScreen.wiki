@@ -10,15 +10,15 @@ This class implements the basic IO operations
 
 All output to the display passes here. For more reliable performance it is cut into
 64-byte pieces, send with a short wait state in between. +
-^:;v
-^:: bytes sequence 
+:;v
+:: bytes sequence 
 
 
 
 ; parameters
 
-^:;v
-^:: (any type) data written to the device
+:;v
+:: (any type) data written to the device
 
 
 ----
@@ -65,10 +65,10 @@ before the stream is closed. The size of the buffer is returned. +
 
 ; parameters
 
-^:;streamHandler
-^:: None or a function(sourceStream, *args) to save the source stream
-^:;args
-^:: extra arguments passed unchanged to the handler function
+:;streamHandler
+:: None or a function(sourceStream, *args) to save the source stream
+:;args
+:: extra arguments passed unchanged to the handler function
 
 '''''example (copyfileobj copied from shutil):'''''
 
@@ -102,8 +102,8 @@ Send raw binary instructions to the display. See startRecording(), stopRecording
 
 ; parameters
 
-^:;binaryInstructions
-^:: binary
+:;binaryInstructions
+:: binary
 
 
 ----
@@ -119,10 +119,10 @@ of type int are converted to the propietary 9-bit int format if greater than 255
 
 ; parameters
 
-^:;command
-^:: (bytes) command string (see Digole manual)
-^:;*args
-^:: any arguments required to eecute the command
+:;command
+:: (bytes) command string (see Digole manual)
+:;*args
+:: any arguments required to eecute the command
 
 
 ----
@@ -135,8 +135,8 @@ return size in bytes of a file on disk: +
 
 ; parameters
 
-^:;fileName
-^:: (string) name of the file
+:;fileName
+:: (string) name of the file
 
 
 ----
@@ -149,8 +149,8 @@ send conent of file on disk as raw data: +
 
 ; parameters
 
-^:;fileName
-^:: (string) name of the file
+:;fileName
+:: (string) name of the file
 
 
 ----
@@ -164,6 +164,6 @@ to transmission pace. +
 
 ; parameters
 
-^:;fileName
-^:: (string) name of the file
+:;fileName
+:: (string) name of the file
 
