@@ -377,7 +377,7 @@ set the foreground colour. +
 
 Set background color(BGC)  (esc = 53) +
 WARNING: with a light background the display draws more current; if the supply
-         stalls, it may freeze in an error state. +
+stalls, it may freeze in an error state. +
 
 
 ;parameters
