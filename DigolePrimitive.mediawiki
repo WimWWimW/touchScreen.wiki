@@ -1,6 +1,6 @@
 = class DigolePrimitive =
 
-This class implements the basic IO operations
+This class implements the basic IO operations. It is the base class of [[DigoleBasic]].
 
 '''methods:'''
 
@@ -12,7 +12,9 @@ All output to the display passes here. For more reliable performance it is cut i
 64-byte pieces, send with a short wait state in between. +
 
 ; parameters
-:- v :: bytes sequence 
+
+:'''v''' :: bytes sequence 
+
 
 ----
 
@@ -46,7 +48,7 @@ Return the size of the current recording buffer. If output is not being recorded
 
 ----
 
-=== stopRecording(streamHandler, args): ===
+=== stopRecording(streamHandler, *args): ===
 
 Stop recording output and get the resulting record. If no streamHandler is provided,
 the recording buffer is returned. This costs extra memory for temporary variables
@@ -58,10 +60,8 @@ before the stream is closed. The size of the buffer is returned. +
 
 ; parameters
 
-:;streamHandler
-:: None or a function(sourceStream, *args) to save the source stream
-:;args
-:: extra arguments passed unchanged to the handler function
+:'''streamHandler''' :: None or a function(sourceStream, *args) to save the source stream
+:'''*args''' :: extra arguments passed unchanged to the handler function
 
 '''''example (copyfileobj copied from shutil):'''''
 
@@ -95,8 +95,7 @@ Send raw binary instructions to the display. See startRecording(), stopRecording
 
 ; parameters
 
-:;binaryInstructions
-:: binary
+:'''binaryInstructions''' :: binary
 
 
 ----
@@ -112,10 +111,8 @@ of type int are converted to the propietary 9-bit int format if greater than 255
 
 ; parameters
 
-:;command
-:: (bytes) command string (see Digole manual)
-:;*args
-:: any arguments required to eecute the command
+:'''command''' :: (bytes) command string (see Digole manual)
+:'''*args''' :: any arguments required to eecute the command
 
 
 ----
@@ -128,8 +125,7 @@ return size in bytes of a file on disk: +
 
 ; parameters
 
-:;fileName
-:: (string) name of the file
+:'''fileName''' :: (string) name of the file
 
 
 ----
@@ -142,8 +138,7 @@ send conent of file on disk as raw data: +
 
 ; parameters
 
-:;fileName
-:: (string) name of the file
+:'''fileName''' :: (string) name of the file
 
 
 ----
@@ -157,6 +152,5 @@ to transmission pace. +
 
 ; parameters
 
-:;fileName
-:: (string) name of the file
+:'''fileName''' :: (string) name of the file
 
