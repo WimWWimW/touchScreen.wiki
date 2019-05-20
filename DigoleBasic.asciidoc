@@ -5,7 +5,8 @@ and changed the signature of some of the methods into more usable forms.
 
 
 *methods:*
-=== Text functions
+
+== Text functions
 
 
 ***
@@ -91,7 +92,7 @@ x:: (integer) x-position offset (-127:127)
 y:: (integer) y-position offset (-127:127)
 
 
-=== Font management
+== Font management
 
 
 ***
@@ -137,7 +138,7 @@ _parameters:_
 
 address:: flash memory address
 
-=== Graphics
+== Graphics
 
 
 ***
@@ -357,7 +358,7 @@ h:: (integer) height,
 ox:: (integer) x-position offset (-127:127)
 oy:: (integer) y-position offset (-127:127)
 
-=== Graphic Settings
+== Graphic Settings
 
 
 ***
@@ -490,7 +491,7 @@ f:: (boolean) True or 1 to make the images transparent
 
 
 
-=== Command sets
+== Command sets
 
 
 ***
@@ -508,7 +509,7 @@ _parameters:_
 
 a:: (unsigned int) address
 
-=== EEPROM utilities
+== EEPROM utilities
 
 
 ***
@@ -545,7 +546,7 @@ _parameters:_
 a:: (unsigned int) address
 l:: (unsigned int) size
 
-=== FLASH utilities
+== FLASH utilities
 
 
 ***
@@ -606,7 +607,8 @@ _parameters:_
 a:: (unsigned int) address
 l:: (unsigned int) size
 
-=== Touch panel
+== Touch panel
+
 In the current firmware (V4.0) the touch functionality is poorly implemented and should best be avoided.
 
 ***
@@ -681,7 +683,7 @@ temperature is: T=(653-(d*2500/4096))/2.1 degree C, d is the reading data. Note,
 the temperature on the chip may be affected by the backlight heat of LCD screen.
 
 
-=== Power management
+== Power management
 
 
 ***
@@ -751,7 +753,7 @@ wake up, the content on the screen unchanged. +
 Send a couple of zeros to reactivate the screen
 
 
-=== Configuration
+== Configuration
 
 
 ***
@@ -826,7 +828,7 @@ _parameters:_
 a:: (byte) i2c address
 
 
-=== other functions
+== other functions
 
 
 ***
