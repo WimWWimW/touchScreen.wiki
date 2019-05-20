@@ -9,7 +9,7 @@ and changed the signature of some of the methods into more usable forms.
 == Text functions ==
 
 
----
+----
 
 === printText(v): ===
 
@@ -26,7 +26,7 @@ and the the beginning of current line respectively. +
 :'''v''' ::  (any type convertible to string)
 
 
----
+----
 
 === printTextAt(x, y, v, align): ===
 
@@ -42,7 +42,7 @@ display. +
 :'''align''' ::  0 (left), 1 (centre) or 2 (right aligned)
 
 
----
+----
 
 === newLine(): ===
 
@@ -50,7 +50,7 @@ Moves the text position to the start of the next line, respecting font size.
 
 
 
----
+----
 
 === setTextPosition(c, r): ===
 
@@ -65,7 +65,7 @@ The values of c and r represent the column and row value that MCU calculates bas
 :'''r''' ::  (byte) character row
 
 
----
+----
 
 === returnToLastTextPos(): ===
 
@@ -76,7 +76,7 @@ you want print multiple characters at same position, you can use this function.
 
 
 
----
+----
 
 === offsetTextPosition(x, y): ===
 
@@ -95,7 +95,7 @@ is: (36, 35). +
 == Font management ==
 
 
----
+----
 
 === setFont(index): ===
 
@@ -108,7 +108,7 @@ WARNING: the internal font 6 has numbers only +
 :'''index''' ::  (byte)  index of the selected font (0-6 or 200-203)
 
 
----
+----
 
 === uploadUserFont(index, fileName): ===
 
@@ -125,7 +125,7 @@ Not all of these fonts are accepted so try them after uploading to the display.
 :'''fileName''' ::  (string) name of the file
 
 
----
+----
 
 === useUserFontInFlashChip(address): ===
 
@@ -141,7 +141,7 @@ Command: SFF, follow by 3 bytes of address which the font data in flash chip sta
 == Graphics ==
 
 
----
+----
 
 === clearScreen(): ===
 
@@ -152,7 +152,7 @@ position to 0, draw mode to 'C', draw window to full screen, an the line pattern
 0xff. 
 
 
----
+----
 
 === setGraphicPosition(x, y): ===
 
@@ -166,7 +166,7 @@ pixel postion rather than a character location. The top-left position is (0, 0).
 :'''y''' ::  (integer) y-position (0:screen height)
 
 
----
+----
 
 === drawPixel(x, y): ===
 
@@ -181,7 +181,7 @@ taking into effect the current draw-mode. This function doesn't change the graph
 :'''y''' ::  (integer) y-position (0:511)
 
 
----
+----
 
 === drawLine(x1, y1, x2, y2): ===
 
@@ -196,7 +196,7 @@ Draw line from (x1, y1) to (x2, y2) +
 :'''y2''' ::  (integer) y-position,
 
 
----
+----
 
 === drawLineTo(x, y): ===
 
@@ -209,7 +209,7 @@ Draw line to (x, y) originating from the current graphic postion. +
 :'''y''' ::  (integer) y-position (0:511)
 
 
----
+----
 
 === drawRectangle(x, y, w, h, filled): ===
 
@@ -225,7 +225,7 @@ Draw (filled) rectangle. The current graphic position moves to the lower-rigt co
 :'''filled''' ::  True (or 1) to fill the rectangle in the current forground color
 
 
----
+----
 
 === drawCircle(x, y, r, filled): ===
 
@@ -242,7 +242,7 @@ line pattern. The current grapch position moves to (x,y).
 :'''filled''' ::  True (or 1) to fill the rectangle in the current forground color
 
 
----
+----
 
 === drawImage(mode, x, y, w, h, imageData): ===
 
@@ -260,7 +260,7 @@ the stack. See drawImageFile instead.
 :'''imageData''' ::  see manual
 
 
----
+----
 
 === drawImageFile(mode, x, y, w, h, fileName): ===
 
@@ -312,7 +312,7 @@ display gave out (the size assertion is incorrect for mode 0):
               self._write(chunk)
 ```
 
----
+----
 
 === videoBox(x, y, w, h, f, videoData): ===
 
@@ -337,7 +337,7 @@ NOT tested +
 :'''videoData''' ::  ...
 
 
----
+----
 
 === moveArea(x, y, w, h, ox, oy): ===
 
@@ -359,7 +359,7 @@ This function is useful to scroll screen in 4 directions. +
 == Graphic Settings ==
 
 
----
+----
 
 === setColor(c): ===
 
@@ -371,7 +371,7 @@ set the foreground colour. +
 :'''c''' ::  (byte) colour: either a 1-byte index value, or an rgb-tuple
 
 
----
+----
 
 === setBgColor(color): ===
 
@@ -385,7 +385,7 @@ WARNING: with a light background the display draws more current; if the supply
 :'''color''' ::  1-byte index value
 
 
----
+----
 
 === setLineStyle(b): ===
 
@@ -403,7 +403,7 @@ if the bit is 0, that pixel will not displayed.  If the line pattern value is:
 :'''b''' ::  (byte) bit pattern
 
 
----
+----
 
 === setOrientation(direction): ===
 
@@ -415,7 +415,7 @@ Set screen orientation. +
 :'''direction''' ::  0 to 3 for original resp. 90, 180 and 270 degrees rotation clockwise
 
 
----
+----
 
 === setDrawMode(m): ===
 
@@ -434,7 +434,7 @@ will not clear the char box. +
 :'''m''' ::  (character) {C,|,!,~,&,^,O,o}
 
 
----
+----
 
 === setDrawWindow(x, y, w, h): ===
 
@@ -457,7 +457,7 @@ pixels.
 :'''h''' ::  (integer) height,
 
 
----
+----
 
 === resetDrawWindow(): ===
 
@@ -465,7 +465,7 @@ Reset draw window +
 Cancel drawing mode and reset the coordinate system to the whole screen.
 
 
----
+----
 
 === clearDrawWindow(): ===
 
@@ -473,7 +473,7 @@ Clear draw window +
 Clear the draw window using background color. +
 
 
----
+----
 
 === setImageBackgroundTransparent(f): ===
 
@@ -492,7 +492,7 @@ pixels in the rectangle area can be transparent +
 == Command sets ==
 
 
----
+----
 
 === runCommandSet(a): ===
 
@@ -510,7 +510,7 @@ Not tested +
 == EEPROM utilities ==
 
 
----
+----
 
 === writeDataToEeprom(a, l, data): ===
 
@@ -527,7 +527,7 @@ not tested +
 :'''data''' ::  binary
 
 
----
+----
 
 === readDataFromEeprom(a, l): ===
 
@@ -547,7 +547,7 @@ not tested +
 == FLASH utilities ==
 
 
----
+----
 
 === writeDataToFlash(a, l, data): ===
 
@@ -566,7 +566,7 @@ not tested +
 :'''data''' ::  binary
 
 
----
+----
 
 === readDataInFlashChip(a, l): ===
 
@@ -585,7 +585,7 @@ not tested +
 :'''l''' ::  (unsigned int) size
 
 
----
+----
 
 === eraseFlashMemory(a, l): ===
 
@@ -609,7 +609,7 @@ not tested +
 
 In the current firmware (V4.0) the touch functionality is poorly implemented and should best be avoided.
 
----
+----
 
 === calibrateTouchScreen(): ===
 
@@ -617,7 +617,7 @@ Calibrate touch screen +
 starts a calibration procedure during which a few points have to be clicked on.
 
 
----
+----
 
 === readTouchScreen(): ===
 
@@ -625,7 +625,7 @@ Read touched coordinate +
 Read touch screen coordinate as soon as it is touched. 
 
 
----
+----
 
 === readClick(): ===
 
@@ -633,7 +633,7 @@ Read touched coordinate +
 Read touch screen coordinate as sson as it is released. 
 
 
----
+----
 
 === checkTouchScreen(): ===
 
@@ -647,7 +647,7 @@ way to quote the touch screen if there were a free I/O pin on your master contro
 note: a call to this method *also* causes te interrupt to fire. +
 
 
----
+----
 
 === readVoltage(): ===
 
@@ -660,7 +660,7 @@ is: 10kO! Hint: if the measured voltage is over 10V, a 2R voltage divider is
 needed. +
 
 
----
+----
 
 === readAnalog(): ===
 
@@ -671,7 +671,7 @@ represent 0~2.5V. Use this format to calculate the real voltage: V=d*2.5/4096.
 (d is the reading data) +
 
 
----
+----
 
 === readTemperature(): ===
 
@@ -684,7 +684,7 @@ the temperature on the chip may be affected by the backlight heat of LCD screen.
 == Power management ==
 
 
----
+----
 
 === backlightBrightness(percentage): ===
 
@@ -700,7 +700,7 @@ on all OLED modules are not adjust-able. +
 :'''percentage''' ::  brigthtness step
 
 
----
+----
 
 === turnScreenOn(f): ===
 
@@ -718,7 +718,7 @@ not tested +
 :'''f''' ::  (boolean) logical-flag
 
 
----
+----
 
 === turnMcuOff(): ===
 
@@ -733,7 +733,7 @@ not tested +
 
 
 
----
+----
 
 === turnModuleOff(): ===
 
@@ -744,7 +744,7 @@ with wake up MCU, the module will restore backlight and put screen on also after
 wake up, the content on the screen unchanged. +
 
 
----
+----
 
 === turnBackOn(): ===
 
@@ -754,7 +754,7 @@ Send a couple of zeros to reactivate the screen
 == Configuration ==
 
 
----
+----
 
 === uploadStartScreen(fileName): ===
 
@@ -776,7 +776,7 @@ writes about this (cited here above). +
 :'''fileName''' ::  (string) name of the file
 
 
----
+----
 
 === enableStartScreen(f): ===
 
@@ -790,7 +790,7 @@ next power on. +
 :'''f''' ::  (boolean) logical-flag
 
 
----
+----
 
 === showConfiguration(f): ===
 
@@ -807,7 +807,7 @@ or 1, if d=0, the configuration will not show on the screen on next power on.
 :'''f''' ::  (boolean) logical-flag
 
 
----
+----
 
 === changeI2Caddress(a): ===
 
@@ -829,7 +829,7 @@ not tested +
 == other functions ==
 
 
----
+----
 
 === delay(p): ===
 
@@ -845,7 +845,7 @@ not tested +
 :'''p''' ::  (byte) delay period in presumably qurter seconds
 
 
----
+----
 
 === sendCommandToScreen(b): ===
 
@@ -859,7 +859,7 @@ test: causes display to blackout until next power-on +
 :'''b''' ::  (byte) ?
 
 
----
+----
 
 === sendDataToScreen(b): ===
 
