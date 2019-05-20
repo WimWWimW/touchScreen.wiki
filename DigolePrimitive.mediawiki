@@ -1,57 +1,59 @@
-= class DigolePrimitive: =
+= class DigolePrimitive =
 
-This class implements tha basic IO operations
+This class implements the basic IO operations
 
-*methods:*
+'''methods:'''
 
-***
+----
 
-=== _write(v):
+=== _write(v): === ===
 
 All output to the display passes here. For more reliable performance it is cut into
 64-byte pieces, send with a short wait state in between. +
-v: bytes sequence 
+;v
+: bytes sequence 
 
 
-//-
-_parameters:_
 
-v:: (any type) data written to the device
+''parameters:''
+
+;v
+: (any type) data written to the device
 
 
-***
+----
 
-=== _readInt():
+=== _readInt(): ===
 
 read a two bytes integer from the output buffer. If not available, an *ETIMEDOUT* may be raised.
 
 
-***
+----
 
-=== isRecording():
+=== isRecording(): ===
 
 true if output is currenty being copied +
 
 
-***
+----
 
-=== startRecording():
+=== startRecording(): ===
 
 Start recording output to the display in order to collect these data into a binary script
 See also: stopRecording() +
 
 
-***
+----
 
-=== getRecordingSize():
+=== getRecordingSize(): ===
 
 Return the size of the current recording buffer. If output is not being recorded,
 0 is returned. +
 
 
-***
+----
 
-=== stopRecording(streamHandler, args):
+=== stopRecording(streamHandler, args): ===
 
 Stop recording output and get the resulting record. If no streamHandler is provided,
 the recording buffer is returned. This costs extra memory for temporary variables
@@ -60,11 +62,13 @@ Alternatively, when a streamHandler (function(<stream>)) is defined, a callback 
 before the stream is closed. The size of the buffer is returned. +
 
 
-//-
-_parameters:_
 
-streamHandler:: None or a function(sourceStream, *args) to save the source stream
-args:: extra arguments passed unchanged to the handler function
+''parameters:''
+
+;streamHandler
+: None or a function(sourceStream, *args) to save the source stream
+;args
+: extra arguments passed unchanged to the handler function
 
 *example (copyfileobj copied from shutil):*
 
@@ -78,7 +82,7 @@ def copyfileobj(fsrc, fdst, length=16*1024):
             break
         fdst.write(buf)
         
-if __name__ == '__main__':
+if ''_name__ == '__main_''':
                 
     i2c = Dummy(1, 2)
     d = Display(i2c, 39)
@@ -88,22 +92,24 @@ if __name__ == '__main__':
         script = d.screen.stopRecording(copyfileobj, f, 4)
     print(script)
 ----    
-***
 
-=== executeScript(binaryInstructions):
+----
+
+=== executeScript(binaryInstructions): ===
 
 Send raw binary instructions to the display. See startRecording(), stopRecording().
 
 
-//-
-_parameters:_
 
-binaryInstructions:: binary
+''parameters:''
+
+;binaryInstructions
+: binary
 
 
-***
+----
 
-=== _sendCommand(command, *args):
+=== _sendCommand(command, *args): ===
 
 Send a comand sequence to the display. +
 Arguments of type bytes are passed to _write unchanged; of type string get a trailing zero added,
@@ -111,49 +117,54 @@ of type int are converted to the propietary 9-bit int format if greater than 255
 (except None, which is ignored) are converted to string. +
 
 
-//-
-_parameters:_
 
-command:: (bytes) command string (see Digole manual)
-*args:: any arguments required to eecute the command
+''parameters:''
+
+;command
+: (bytes) command string (see Digole manual)
+;*args
+: any arguments required to eecute the command
 
 
-***
+----
 
-=== _getFileSize(fileName):
+=== _getFileSize(fileName): ===
 
 return size in bytes of a file on disk: +
 
 
-//-
-_parameters:_
 
-fileName:: (string) name of the file
+''parameters:''
+
+;fileName
+: (string) name of the file
 
 
-***
+----
 
-=== _sendFile(fileName):
+=== _sendFile(fileName): ===
 
 send conent of file on disk as raw data: +
 
 
-//-
-_parameters:_
 
-fileName:: (string) name of the file
+''parameters:''
+
+;fileName
+: (string) name of the file
 
 
-***
+----
 
-=== _sendLargeFileSlowly(fileName):
+=== _sendLargeFileSlowly(fileName): ===
 
 Slowly send data for those commands tha write to the flash memory and are sensitive
 to transmission pace. +
 
 
-//-
-_parameters:_
 
-fileName:: (string) name of the file
+''parameters:''
+
+;fileName
+: (string) name of the file
 
