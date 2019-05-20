@@ -1,4 +1,9 @@
 = class DigoleBasic: =
+
+This class implements the hardware functions of the display. Originally closely following the manual I later changed to aletering some names tomake them more comprehensible
+and changed the signature of some of the methods into more usable forms.
+
+
 *methods:*
 === Text functions
 
@@ -83,7 +88,7 @@ is: (36, 35). +
 _parameters:_
 
 x:: (integer) x-position offset (-127:127)
-y:: (integer) y-position (-127:127)
+y:: (integer) y-position offset (-127:127)
 
 
 === Font management
@@ -251,11 +256,28 @@ x:: (integer) x-position (0:511)
 y:: (integer) y-position (0:511)
 w:: (integer) width,
 h:: (integer) height,
-imageData:: ...
+imageData:: see manual
+
+
+***
+
+=== drawImageFile(mode, x, y, w, h, fileName):
+
+see drawImage, only data are read from file, thus saving a lot of memory.
+
+//-
+_parameters:_
+
+mode:: ...
+x:: (integer) x-position (0:511)
+y:: (integer) y-position (0:511)
+w:: (integer) width,
+h:: (integer) height,
+fileName:: (string) name of the file
 
 NOTE: it seems sensible instead of memorizing the size and mode of the image file to deviate from Digole's image format by adding 
 a 8-byte header to the file, e.g. "IMGmwwhh". Here's the design for reading such a file that could't be completed before the 
-display gave out:
+display gave out (the size assertion is incorrect for mode 0):
 
 [source,python]
 ----
@@ -293,26 +315,9 @@ display gave out:
 
 ***
 
-=== drawImageFile(mode, x, y, w, h, fileName):
-
-see drawImage, only data are read from file, thus saving a lot of memory.
-
-//-
-_parameters:_
-
-mode:: ...
-x:: (integer) x-position (0:511)
-y:: (integer) y-position (0:511)
-w:: (integer) width,
-h:: (integer) height,
-fileName:: (string) name of the file
-
-
-***
-
 === videoBox(x, y, w, h, f, videoData):
 
-Video Box (VIDEOxywh/....data) (esc = 61) +
+Video Box +
 This command let user to send raw image data to the LCD panel directly, after
 command "VIDEO", followed by 2 integer data x, y to indicate the top-left position
 counted as pixels where of the video box, the available value of x,y are from 0
@@ -349,8 +354,8 @@ x:: (integer) x-position (0:511)
 y:: (integer) y-position (0:511)
 w:: (integer) width,
 h:: (integer) height,
-ox:: ...
-oy:: ...
+ox:: (integer) x-position offset (-127:127)
+oy:: (integer) y-position offset (-127:127)
 
 === Graphic Settings
 
@@ -364,7 +369,7 @@ set the foreground colour. +
 //-
 _parameters:_
 
-c:: (byte) colour
+c:: (byte) colour: either a 1-byte index value, or an rgb-tuple
 
 
 ***
@@ -378,7 +383,7 @@ WARNING: with a light background the display draws more current; if the supply
 //-
 _parameters:_
 
-color:: ...
+color:: 1-byte index value
 
 
 ***
@@ -396,7 +401,7 @@ if the bit is 0, that pixel will not displayed.  If the line pattern value is:
 //-
 _parameters:_
 
-b:: (byte) blue,
+b:: (byte) bit pattern
 
 
 ***
@@ -404,17 +409,16 @@ b:: (byte) blue,
 === setOrientation(direction):
 
 Set screen orientation. +
-The original direction is 0, direction 1,2,3 represent  90,180 and 270 degree clockwise
 
 //-
 _parameters:_
 
-direction:: ...
+direction:: 0 to 3 for original resp. 90, 180 and 270 degrees rotation clockwise
 
 
 ***
 
-=== setDrawMode(s):
+=== setDrawMode(m):
 
 Set drawing mode. +
 Command: DM, followed by a byte of draw mode which only one letter can be used
@@ -428,7 +432,7 @@ will not clear the char box. +
 //-
 _parameters:_
 
-s:: (string) string
+m:: (character) {C,|,!,~,&,^,O,o}
 
 
 ***
@@ -443,7 +447,7 @@ to the top-left corner of draw window. This ability provide user a new way to
 relocate an area of content on the screen to different location easily, just
 change the draw window to the desired location, then done. Command: DWWIN,
 follow by top-left coordinate value (x,y), then draw window's width (w) and height (h) all value in
-pixels. +
+pixels. 
 
 //-
 _parameters:_
@@ -461,12 +465,6 @@ h:: (integer) height,
 Reset draw window +
 Cancel drawing mode and reset the coordinate system to the whole screen.
 
-* [*] tested: OK
-//-
-_parameters:_
-
-
-
 
 ***
 
@@ -474,11 +472,6 @@ _parameters:_
 
 Clear draw window +
 Clear the draw window using background color. +
-
-//-
-_parameters:_
-
-
 
 
 ***
@@ -493,9 +486,9 @@ pixels in the rectangle area can be transparent +
 //-
 _parameters:_
 
-f:: (boolean) logical-flag
+f:: (boolean) True or 1 to make the images transparent
 
-=== Monochrome
+
 
 === Command sets
 
@@ -532,7 +525,7 @@ _parameters:_
 
 a:: (unsigned int) address
 l:: (unsigned int) size
-data:: ...
+data:: binary
 
 
 ***
@@ -554,16 +547,6 @@ l:: (unsigned int) size
 
 === FLASH utilities
 
-=== If the flash chip installed onboard, you can use the full 2MB~16MB flash chip to
-
-=== store welcome screen, user font, command set and user data, all data in flash chip
-
-=== can be read out. The flash in MCU becomes unusable.
-
-=== If there is no flash chip installed onboard, you can use the 16KB flash, user cannot
-
-=== read out the data saved in the internal flash memory.
-
 
 ***
 
@@ -581,7 +564,7 @@ _parameters:_
 
 a:: (unsigned int) address
 l:: (unsigned int) size
-data:: ...
+data:: binary
 
 
 ***
@@ -624,7 +607,7 @@ a:: (unsigned int) address
 l:: (unsigned int) size
 
 === Touch panel
-
+In the current firmware (V4.0) the touch functionality is poorly implemented and should best be avoided.
 
 ***
 
@@ -633,23 +616,13 @@ l:: (unsigned int) size
 Calibrate touch screen +
 starts a calibration procedure during which a few points have to be clicked on.
 
-//-
-_parameters:_
-
-
-
 
 ***
 
 === readTouchScreen():
 
 Read touched coordinate +
-Read tousch screen coordinate as sson as it is touched. +
-
-//-
-_parameters:_
-
-
+Read touch screen coordinate as soon as it is touched. 
 
 
 ***
@@ -657,12 +630,7 @@ _parameters:_
 === readClick():
 
 Read touched coordinate +
-Read tousch screen coordinate as sson as it is released. +
-
-//-
-_parameters:_
-
-
+Read touch screen coordinate as sson as it is released. 
 
 
 ***
@@ -678,11 +646,6 @@ signal on the 9pin header, this signal will go low when screen pressed. This is 
 way to quote the touch screen if there were a free I/O pin on your master controller.
 note: a call to this method *also* causes te interrupt to fire. +
 
-//-
-_parameters:_
-
-
-
 
 ***
 
@@ -696,11 +659,6 @@ is: 18, 192, the voltage is: 18x256+192=4800mV, is 4.8V.  The input impedance
 is: 10kO! Hint: if the measured voltage is over 10V, a 2R voltage divider is
 needed. +
 
-//-
-_parameters:_
-
-
-
 
 ***
 
@@ -712,11 +670,6 @@ read it, we didn't adjust the 2 bytes result here, the data range is 0~4095, and
 represent 0~2.5V. Use this format to calculate the real voltage: V=d*2.5/4096.
 (d is the reading data) +
 
-//-
-_parameters:_
-
-
-
 
 ***
 
@@ -726,10 +679,6 @@ Read temperature +
 This command read the temperature of the chip, the format to calculate the
 temperature is: T=(653-(d*2500/4096))/2.1 degree C, d is the reading data. Note,
 the temperature on the chip may be affected by the backlight heat of LCD screen.
-
-//-
-_parameters:_
-
 
 
 === Power management
@@ -748,7 +697,7 @@ on all OLED modules are not adjust-able. +
 //-
 _parameters:_
 
-percentage:: ...
+percentage:: brigthtness step
 
 
 ***
@@ -782,10 +731,6 @@ write(0) then a delay 10ms is a good practice to wake up the MCU from deep sleep
 The screen will keep on, and all content on the screen unchanged when MCU off.
 not tested +
 
-//-
-_parameters:_
-
-
 
 
 ***
@@ -798,21 +743,12 @@ the module will only consume <0.05mA of current, the wake up sequence is same
 with wake up MCU, the module will restore backlight and put screen on also after
 wake up, the content on the screen unchanged. +
 
-//-
-_parameters:_
-
-
-
 
 ***
 
 === turnBackOn():
 
-
-
-//-
-_parameters:_
-
+Send a couple of zeros to reactivate the screen
 
 
 === Configuration
@@ -873,7 +809,7 @@ f:: (boolean) logical-flag
 
 ***
 
-=== changeI2Caddress(b):
+=== changeI2Caddress(a):
 
 Change I2C address +
 When you connect multiple modules on a I2C bus, every slave modules MUST be
@@ -887,14 +823,15 @@ not tested +
 //-
 _parameters:_
 
-b:: (byte) blue,
+a:: (byte) i2c address
+
 
 === other functions
 
 
 ***
 
-=== delay(b):
+=== delay(p):
 
 Delay a period +
 This command only available since V3.9, but this is a bug in V3.9: it will be
@@ -905,7 +842,7 @@ not tested +
 //-
 _parameters:_
 
-b:: (byte) blue,
+p:: (byte) delay period in presumably qurter seconds
 
 
 ***
@@ -919,7 +856,7 @@ test: causes display to blackout until next power-on +
 //-
 _parameters:_
 
-b:: (byte) blue,
+b:: (byte) ?
 
 
 ***
@@ -933,5 +870,5 @@ not tested +
 //-
 _parameters:_
 
-b:: (byte) blue,
+b:: (byte) ?
 
