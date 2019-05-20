@@ -20,10 +20,30 @@ Text after
 
 
 ;item 1
-: definition 1
-;item 2
-: definition 2-1
-: definition 2-2
+:: definition 1
+:;item 2
+:: definition 2-1
+:: definition 2-2
+
+<code>
+    def copyfileobj(fsrc, fdst, length=16*1024):
+        """copy data from file-like object fsrc to file-like object fdst"""
+        while 1:
+            buf = fsrc.read(length)
+            if not buf:
+                break
+            fdst.write(buf)
+            
+    if ''_name__ == '__main_''':
+                    
+        i2c = Dummy(1, 2)
+        d = Display(i2c, 39)
+        d.screen.startRecording()
+        d.startUp()
+        with open("r:/screen.dig", "wb") as f:
+            script = d.screen.stopRecording(copyfileobj, f, 4)
+        print(script)
+</code>
 
 
 
