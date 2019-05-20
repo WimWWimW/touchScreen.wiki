@@ -261,23 +261,23 @@ display gave out:
       # see drawImage, only data are read from file, thus saving a lot of memory.
       # tested: OK
       size = self._getFileSize(fileName)
-      
++      
       with open(fileName, "rb") as f:
           tag = f.read(3)
           mode= int.from_bytes(f.read(1), "big")
           w   = int.from_bytes(f.read(2), "big")
           h   = int.from_bytes(f.read(2), "big")
-          
++         
       assert (tag == b'IMG'), "not an IMaGe-file (tag='%s')" % tag.decode("utf-8")
       assert (size ==8+ mode * w * h), "image file data size mismatch"
-
++
       # only now send introduction, for open file might fail and then the display keeps waiting for 
       # a load of data (if this happens, keep writing strings until they are diaplayed)
-      
-      
++     
++      
       print(mode, int(mode), w, type(w))
       self.drawImage(mode, x, y, w, h, None)        
-
++
       with open(fileName, "rb") as f:
           while True:
               print(end='.')
