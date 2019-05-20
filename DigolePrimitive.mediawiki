@@ -6,7 +6,7 @@ This class implements the basic IO operations
 
 ----
 
-=== _write(v): === ===
+=== _write(v): === 
 
 All output to the display passes here. For more reliable performance it is cut into
 64-byte pieces, send with a short wait state in between. +
@@ -72,7 +72,7 @@ before the stream is closed. The size of the buffer is returned. +
 
 *example (copyfileobj copied from shutil):*
 
-[source, Python]
+<source language="Python">
 ----
 def copyfileobj(fsrc, fdst, length=16*1024):
     """copy data from file-like object fsrc to file-like object fdst"""
@@ -91,7 +91,7 @@ if ''_name__ == '__main_''':
     with open("r:/screen.dig", "wb") as f:
         script = d.screen.stopRecording(copyfileobj, f, 4)
     print(script)
-----    
+</source>
 
 ----
 
