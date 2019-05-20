@@ -1,6 +1,6 @@
 = class DigoleDisplay: =
 
-This class adds conveniency methods, but also an event stack (limited functionality).
+This class is a subclass of [[DigoleBasic]] and adds conveniency methods, but also an event stack (limited functionality).
 
 '''methods:'''
 
