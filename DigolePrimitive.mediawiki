@@ -12,8 +12,7 @@ All output to the display passes here. For more reliable performance it is cut i
 64-byte pieces, send with a short wait state in between. +
 
 ; parameters
-:;- v
-:: bytes sequence 
+:- v :: bytes sequence 
 
 ----
 
