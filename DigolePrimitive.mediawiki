@@ -70,10 +70,10 @@ before the stream is closed. The size of the buffer is returned. +
 ;args
 : extra arguments passed unchanged to the handler function
 
-*example (copyfileobj copied from shutil):*
+'''''example (copyfileobj copied from shutil):'''''
 
-<source language="Python">
-----
+<source>
+
 def copyfileobj(fsrc, fdst, length=16*1024):
     """copy data from file-like object fsrc to file-like object fdst"""
     while 1:
