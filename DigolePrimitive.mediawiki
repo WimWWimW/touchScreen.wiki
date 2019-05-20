@@ -72,7 +72,7 @@ before the stream is closed. The size of the buffer is returned. +
 
 '''''example (copyfileobj copied from shutil):'''''
 
-<code>
+``` python
     def copyfileobj(fsrc, fdst, length=16*1024):
         """copy data from file-like object fsrc to file-like object fdst"""
         while 1:
@@ -90,7 +90,7 @@ before the stream is closed. The size of the buffer is returned. +
         with open("r:/screen.dig", "wb") as f:
             script = d.screen.stopRecording(copyfileobj, f, 4)
         print(script)
-</code>
+```
 
 ----
 
